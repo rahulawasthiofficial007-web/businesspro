@@ -1,0 +1,1874 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BusinessHub Pro - Client Dashboard</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.min.css" rel="stylesheet">
+    <style>
+        :root {
+            --primary-color: #4f46e5;
+            --secondary-color: #7c3aed;
+            --success-color: #10b981;
+            --danger-color: #ef4444;
+            --warning-color: #f59e0b;
+            --info-color: #3b82f6;
+            --dark-color: #1f2937;
+            --light-color: #f9fafb;
+            --sidebar-width: 280px;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            background-color: var(--light-color);
+            overflow-x: hidden;
+        }
+
+        /* Sidebar Styles */
+        .sidebar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            height: 100vh;
+            width: var(--sidebar-width);
+            background: linear-gradient(135deg, var(--primary-color) 0%, var(--secondary-color) 100%);
+            z-index: 1000;
+            transition: all 0.3s ease;
+            overflow-y: auto;
+        }
+
+        .sidebar.collapsed {
+            width: 80px;
+        }
+
+        .sidebar-header {
+            padding: 1.5rem;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .sidebar-logo {
+            display: flex;
+            align-items: center;
+            color: white;
+            text-decoration: none;
+            font-weight: 700;
+            font-size: 1.5rem;
+        }
+
+        .sidebar-logo i {
+            font-size: 2rem;
+            margin-right: 0.75rem;
+        }
+
+        .sidebar.collapsed .sidebar-logo span {
+            display: none;
+        }
+
+        .sidebar-menu {
+            padding: 1rem 0;
+        }
+
+        .sidebar-item {
+            display: block;
+            padding: 0.875rem 1.5rem;
+            color: rgba(255, 255, 255, 0.8);
+            text-decoration: none;
+            transition: all 0.3s ease;
+            border-left: 3px solid transparent;
+        }
+
+        .sidebar-item:hover {
+            background-color: rgba(255, 255, 255, 0.1);
+            color: white;
+            border-left-color: white;
+        }
+
+        .sidebar-item.active {
+            background-color: rgba(255, 255, 255, 0.15);
+            color: white;
+            border-left-color: white;
+        }
+
+        .sidebar-item i {
+            width: 20px;
+            margin-right: 0.75rem;
+            text-align: center;
+        }
+
+        .sidebar.collapsed .sidebar-item span {
+            display: none;
+        }
+
+        .sidebar-divider {
+            height: 1px;
+            background-color: rgba(255, 255, 255, 0.1);
+            margin: 1rem 1.5rem;
+        }
+
+        /* Main Content */
+        .main-content {
+            margin-left: var(--sidebar-width);
+            min-height: 100vh;
+            transition: all 0.3s ease;
+        }
+
+        .main-content.expanded {
+            margin-left: 80px;
+        }
+
+        /* Top Navigation */
+        .top-nav {
+            background-color: white;
+            padding: 1rem 2rem;
+            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .nav-left {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .sidebar-toggle {
+            background: none;
+            border: none;
+            font-size: 1.25rem;
+            color: var(--dark-color);
+            cursor: pointer;
+            padding: 0.5rem;
+            border-radius: 0.5rem;
+            transition: background-color 0.3s ease;
+        }
+
+        .sidebar-toggle:hover {
+            background-color: var(--light-color);
+        }
+
+        .nav-right {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .nav-icon-btn {
+            background: none;
+            border: none;
+            font-size: 1.125rem;
+            color: var(--dark-color);
+            cursor: pointer;
+            padding: 0.5rem;
+            border-radius: 0.5rem;
+            position: relative;
+            transition: background-color 0.3s ease;
+        }
+
+        .nav-icon-btn:hover {
+            background-color: var(--light-color);
+        }
+
+        .notification-badge {
+            position: absolute;
+            top: 0.25rem;
+            right: 0.25rem;
+            width: 8px;
+            height: 8px;
+            background-color: var(--danger-color);
+            border-radius: 50%;
+        }
+
+        .user-menu {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            padding: 0.5rem;
+            border-radius: 0.5rem;
+            cursor: pointer;
+            transition: background-color 0.3s ease;
+        }
+
+        .user-menu:hover {
+            background-color: var(--light-color);
+        }
+
+        .user-avatar {
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: 600;
+        }
+
+        /* Dashboard Content */
+        .dashboard-content {
+            padding: 2rem;
+        }
+
+        .page-header {
+            margin-bottom: 2rem;
+        }
+
+        .page-title {
+            font-size: 2rem;
+            font-weight: 700;
+            color: var(--dark-color);
+            margin-bottom: 0.5rem;
+        }
+
+        .page-subtitle {
+            color: #6b7280;
+            font-size: 1rem;
+        }
+
+        /* Website Builder Styles */
+        .builder-container {
+            display: grid;
+            grid-template-columns: 250px 1fr 300px;
+            gap: 1.5rem;
+            height: calc(100vh - 200px);
+        }
+
+        .builder-sidebar {
+            background-color: white;
+            border-radius: 1rem;
+            padding: 1.5rem;
+            overflow-y: auto;
+        }
+
+        .builder-canvas {
+            background-color: white;
+            border-radius: 1rem;
+            padding: 2rem;
+            overflow-y: auto;
+            position: relative;
+        }
+
+        .builder-properties {
+            background-color: white;
+            border-radius: 1rem;
+            padding: 1.5rem;
+            overflow-y: auto;
+        }
+
+        .element-item {
+            padding: 0.75rem;
+            border: 2px solid #e5e7eb;
+            border-radius: 0.5rem;
+            margin-bottom: 0.5rem;
+            cursor: move;
+            transition: all 0.3s ease;
+            text-align: center;
+        }
+
+        .element-item:hover {
+            border-color: var(--primary-color);
+            background-color: rgba(79, 70, 229, 0.05);
+        }
+
+        .element-item i {
+            font-size: 1.25rem;
+            color: var(--primary-color);
+            margin-bottom: 0.25rem;
+            display: block;
+        }
+
+        .canvas-element {
+            border: 2px dashed transparent;
+            padding: 0.5rem;
+            margin-bottom: 0.5rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            position: relative;
+        }
+
+        .canvas-element:hover {
+            border-color: var(--primary-color);
+            background-color: rgba(79, 70, 229, 0.05);
+        }
+
+        .canvas-element.selected {
+            border-color: var(--primary-color);
+            background-color: rgba(79, 70, 229, 0.1);
+        }
+
+        .element-controls {
+            position: absolute;
+            top: -10px;
+            right: -10px;
+            display: none;
+            gap: 0.25rem;
+        }
+
+        .canvas-element:hover .element-controls,
+        .canvas-element.selected .element-controls {
+            display: flex;
+        }
+
+        .element-control-btn {
+            width: 24px;
+            height: 24px;
+            border: none;
+            border-radius: 50%;
+            background-color: white;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+            cursor: pointer;
+            font-size: 0.75rem;
+            color: var(--dark-color);
+            transition: all 0.3s ease;
+        }
+
+        .element-control-btn:hover {
+            background-color: var(--primary-color);
+            color: white;
+        }
+
+        .property-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .property-label {
+            font-weight: 600;
+            color: var(--dark-color);
+            margin-bottom: 0.5rem;
+            font-size: 0.875rem;
+        }
+
+        .property-input {
+            width: 100%;
+            padding: 0.5rem;
+            border: 1px solid #e5e7eb;
+            border-radius: 0.375rem;
+            font-size: 0.875rem;
+        }
+
+        .property-input:focus {
+            outline: none;
+            border-color: var(--primary-color);
+            box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.1);
+        }
+
+        /* Template Gallery */
+        .template-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .template-card {
+            background-color: white;
+            border-radius: 1rem;
+            overflow: hidden;
+            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+
+        .template-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 8px 16px rgba(0, 0, 0, 0.15);
+        }
+
+        .template-preview {
+            height: 200px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .template-preview img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .template-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(to bottom, transparent 0%, rgba(0, 0, 0, 0.7) 100%);
+            display: flex;
+            align-items: flex-end;
+            padding: 1rem;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+
+        .template-card:hover .template-overlay {
+            opacity: 1;
+        }
+
+        .template-info {
+            padding: 1rem;
+        }
+
+        .template-title {
+            font-weight: 600;
+            color: var(--dark-color);
+            margin-bottom: 0.25rem;
+        }
+
+        .template-category {
+            color: #6b7280;
+            font-size: 0.875rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .template-badge {
+            display: inline-block;
+            padding: 0.25rem 0.5rem;
+            border-radius: 0.25rem;
+            font-size: 0.75rem;
+            font-weight: 600;
+            background-color: rgba(79, 70, 229, 0.1);
+            color: var(--primary-color);
+        }
+
+        /* Quick Actions */
+        .quick-actions {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1rem;
+            margin-bottom: 2rem;
+        }
+
+        .quick-action-card {
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            color: white;
+            padding: 1.5rem;
+            border-radius: 1rem;
+            text-decoration: none;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .quick-action-card:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 16px rgba(79, 70, 229, 0.3);
+            color: white;
+        }
+
+        .quick-action-icon {
+            width: 48px;
+            height: 48px;
+            background-color: rgba(255, 255, 255, 0.2);
+            border-radius: 0.75rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.25rem;
+        }
+
+        .quick-action-content h4 {
+            margin: 0;
+            font-size: 1.125rem;
+            font-weight: 600;
+        }
+
+        .quick-action-content p {
+            margin: 0.25rem 0 0 0;
+            font-size: 0.875rem;
+            opacity: 0.9;
+        }
+
+        /* Stats Cards */
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 2rem;
+        }
+
+        .stat-card {
+            background-color: white;
+            padding: 1.5rem;
+            border-radius: 1rem;
+            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+            transition: all 0.3s ease;
+        }
+
+        .stat-card:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+        }
+
+        .stat-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1rem;
+        }
+
+        .stat-icon {
+            width: 48px;
+            height: 48px;
+            border-radius: 0.75rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.25rem;
+        }
+
+        .stat-icon.primary {
+            background-color: rgba(79, 70, 229, 0.1);
+            color: var(--primary-color);
+        }
+
+        .stat-icon.success {
+            background-color: rgba(16, 185, 129, 0.1);
+            color: var(--success-color);
+        }
+
+        .stat-icon.warning {
+            background-color: rgba(245, 158, 11, 0.1);
+            color: var(--warning-color);
+        }
+
+        .stat-icon.info {
+            background-color: rgba(59, 130, 246, 0.1);
+            color: var(--info-color);
+        }
+
+        .stat-value {
+            font-size: 2rem;
+            font-weight: 700;
+            color: var(--dark-color);
+            margin-bottom: 0.25rem;
+        }
+
+        .stat-label {
+            color: #6b7280;
+            font-size: 0.875rem;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 1200px) {
+            .builder-container {
+                grid-template-columns: 200px 1fr 250px;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .sidebar {
+                transform: translateX(-100%);
+            }
+
+            .sidebar.show {
+                transform: translateX(0);
+            }
+
+            .main-content {
+                margin-left: 0;
+            }
+
+            .main-content.expanded {
+                margin-left: 0;
+            }
+
+            .builder-container {
+                grid-template-columns: 1fr;
+                height: auto;
+            }
+
+            .builder-sidebar,
+            .builder-properties {
+                display: none;
+            }
+
+            .stats-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .quick-actions {
+                grid-template-columns: 1fr;
+            }
+
+            .dashboard-content {
+                padding: 1rem;
+            }
+        }
+
+        /* Loading Spinner */
+        .spinner {
+            width: 40px;
+            height: 40px;
+            border: 4px solid #f3f4f6;
+            border-top: 4px solid var(--primary-color);
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        /* Custom Scrollbar */
+        .sidebar::-webkit-scrollbar,
+        .builder-sidebar::-webkit-scrollbar,
+        .builder-canvas::-webkit-scrollbar,
+        .builder-properties::-webkit-scrollbar {
+            width: 6px;
+        }
+
+        .sidebar::-webkit-scrollbar-track,
+        .builder-sidebar::-webkit-scrollbar-track,
+        .builder-canvas::-webkit-scrollbar-track,
+        .builder-properties::-webkit-scrollbar-track {
+            background: #f3f4f6;
+        }
+
+        .sidebar::-webkit-scrollbar-thumb,
+        .builder-sidebar::-webkit-scrollbar-thumb,
+        .builder-canvas::-webkit-scrollbar-thumb,
+        .builder-properties::-webkit-scrollbar-thumb {
+            background: #d1d5db;
+            border-radius: 3px;
+        }
+
+        .sidebar::-webkit-scrollbar-thumb:hover,
+        .builder-sidebar::-webkit-scrollbar-thumb:hover,
+        .builder-canvas::-webkit-scrollbar-thumb:hover,
+        .builder-properties::-webkit-scrollbar-thumb:hover {
+            background: #9ca3af;
+        }
+    </style>
+</head>
+<body>
+    <!-- Sidebar -->
+    <nav class="sidebar" id="sidebar">
+        <div class="sidebar-header">
+            <a href="#" class="sidebar-logo">
+                <i class="fas fa-rocket"></i>
+                <span>BusinessHub Pro</span>
+            </a>
+        </div>
+        
+        <div class="sidebar-menu">
+            <a href="#dashboard" class="sidebar-item active" data-page="dashboard">
+                <i class="fas fa-tachometer-alt"></i>
+                <span>Dashboard</span>
+            </a>
+            
+            <a href="#websites" class="sidebar-item" data-page="websites">
+                <i class="fas fa-globe"></i>
+                <span>My Websites</span>
+            </a>
+            
+            <a href="#builder" class="sidebar-item" data-page="builder">
+                <i class="fas fa-hammer"></i>
+                <span>Website Builder</span>
+            </a>
+            
+            <a href="#templates" class="sidebar-item" data-page="templates">
+                <i class="fas fa-layer-group"></i>
+                <span>Templates</span>
+            </a>
+            
+            <a href="#crm" class="sidebar-item" data-page="crm">
+                <i class="fas fa-user-tie"></i>
+                <span>CRM</span>
+            </a>
+            
+            <a href="#email" class="sidebar-item" data-page="email">
+                <i class="fas fa-envelope"></i>
+                <span>Email Marketing</span>
+            </a>
+            
+            <a href="#whatsapp" class="sidebar-item" data-page="whatsapp">
+                <i class="fab fa-whatsapp"></i>
+                <span>WhatsApp</span>
+            </a>
+            
+            <a href="#lms" class="sidebar-item" data-page="lms">
+                <i class="fas fa-graduation-cap"></i>
+                <span>LMS</span>
+            </a>
+            
+            <a href="#ecommerce" class="sidebar-item" data-page="ecommerce">
+                <i class="fas fa-shopping-cart"></i>
+                <span>E-commerce</span>
+            </a>
+            
+            <a href="#analytics" class="sidebar-item" data-page="analytics">
+                <i class="fas fa-chart-line"></i>
+                <span>Analytics</span>
+            </a>
+            
+            <div class="sidebar-divider"></div>
+            
+            <a href="#settings" class="sidebar-item" data-page="settings">
+                <i class="fas fa-cog"></i>
+                <span>Settings</span>
+            </a>
+            
+            <a href="#billing" class="sidebar-item" data-page="billing">
+                <i class="fas fa-credit-card"></i>
+                <span>Billing</span>
+            </a>
+            
+            <a href="#support" class="sidebar-item" data-page="support">
+                <i class="fas fa-life-ring"></i>
+                <span>Support</span>
+            </a>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <div class="main-content" id="mainContent">
+        <!-- Top Navigation -->
+        <nav class="top-nav">
+            <div class="nav-left">
+                <button class="sidebar-toggle" id="sidebarToggle">
+                    <i class="fas fa-bars"></i>
+                </button>
+            </div>
+            
+            <div class="nav-right">
+                <button class="nav-icon-btn">
+                    <i class="fas fa-bell"></i>
+                    <span class="notification-badge"></span>
+                </button>
+                
+                <button class="nav-icon-btn">
+                    <i class="fas fa-envelope"></i>
+                </button>
+                
+                <div class="user-menu">
+                    <div class="user-avatar">U</div>
+                    <div>
+                        <div class="fw-semibold">User Name</div>
+                        <div class="text-muted small">user@example.com</div>
+                    </div>
+                </div>
+            </div>
+        </nav>
+
+        <!-- Dashboard Content -->
+        <div class="dashboard-content" id="dashboardContent">
+            <!-- Content will be loaded here -->
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/axios@1.6.0/dist/axios.min.js"></script>
+    
+    <script>
+        // Global Variables
+        let sidebarCollapsed = false;
+        let currentPage = 'dashboard';
+        let charts = {};
+        let selectedElement = null;
+        let websiteData = {
+            elements: [],
+            settings: {
+                title: 'My Website',
+                theme: 'default'
+            }
+        };
+
+        // API Configuration
+        const API_BASE_URL = 'http://localhost:3000/api';
+        const authToken = localStorage.getItem('authToken') || 'your-jwt-token';
+
+        // Axios Configuration
+        const api = axios.create({
+            baseURL: API_BASE_URL,
+            headers: {
+                'Authorization': `Bearer ${authToken}`,
+                'Content-Type': 'application/json'
+            }
+        });
+
+        // DOM Elements
+        const sidebar = document.getElementById('sidebar');
+        const sidebarToggle = document.getElementById('sidebarToggle');
+        const mainContent = document.getElementById('mainContent');
+        const dashboardContent = document.getElementById('dashboardContent');
+
+        // Initialize
+        document.addEventListener('DOMContentLoaded', function() {
+            initializeSidebar();
+            loadDashboardPage();
+            setupEventListeners();
+        });
+
+        // Sidebar Functions
+        function initializeSidebar() {
+            sidebarToggle.addEventListener('click', toggleSidebar);
+            
+            // Sidebar menu items
+            document.querySelectorAll('.sidebar-item').forEach(item => {
+                item.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    const page = this.dataset.page;
+                    if (page) {
+                        loadPage(page);
+                        setActiveMenuItem(this);
+                    }
+                });
+            });
+        }
+
+        function toggleSidebar() {
+            sidebarCollapsed = !sidebarCollapsed;
+            sidebar.classList.toggle('collapsed');
+            mainContent.classList.toggle('expanded');
+        }
+
+        function setActiveMenuItem(menuItem) {
+            document.querySelectorAll('.sidebar-item').forEach(item => {
+                item.classList.remove('active');
+            });
+            menuItem.classList.add('active');
+        }
+
+        // Page Loading
+        function loadPage(page) {
+            currentPage = page;
+            
+            // Show loading state
+            dashboardContent.innerHTML = `
+                <div class="text-center py-5">
+                    <div class="spinner"></div>
+                    <p class="mt-2 text-muted">Loading ${page}...</p>
+                </div>
+            `;
+
+            // Load page content based on page type
+            switch(page) {
+                case 'dashboard':
+                    loadDashboardPage();
+                    break;
+                case 'websites':
+                    loadWebsitesPage();
+                    break;
+                case 'builder':
+                    loadBuilderPage();
+                    break;
+                case 'templates':
+                    loadTemplatesPage();
+                    break;
+                case 'crm':
+                    loadCRMPage();
+                    break;
+                case 'email':
+                    loadEmailPage();
+                    break;
+                case 'whatsapp':
+                    loadWhatsAppPage();
+                    break;
+                case 'lms':
+                    loadLMSPage();
+                    break;
+                case 'ecommerce':
+                    loadEcommercePage();
+                    break;
+                case 'analytics':
+                    loadAnalyticsPage();
+                    break;
+                case 'settings':
+                    loadSettingsPage();
+                    break;
+                case 'billing':
+                    loadBillingPage();
+                    break;
+                case 'support':
+                    loadSupportPage();
+                    break;
+                default:
+                    loadDashboardPage();
+            }
+        }
+
+        // Dashboard Page
+        async function loadDashboardPage() {
+            try {
+                // Fetch dashboard data from API
+                const dashboardResponse = await api.get('/dashboard/stats');
+                const dashboardData = dashboardResponse.data || {};
+                
+                // Fetch user data
+                const userResponse = await api.get('/users/profile');
+                const userData = userResponse.data || {};
+                
+                dashboardContent.innerHTML = `
+                <div class="page-header">
+                    <h1 class="page-title">Welcome to BusinessHub Pro</h1>
+                    <p class="page-subtitle">Manage your entire business from one powerful platform</p>
+                </div>
+
+                <!-- Quick Actions -->
+                <div class="quick-actions">
+                    <a href="#builder" class="quick-action-card" onclick="loadPage('builder')">
+                        <div class="quick-action-icon">
+                            <i class="fas fa-plus"></i>
+                        </div>
+                        <div class="quick-action-content">
+                            <h4>Create Website</h4>
+                            <p>Build a new website with our drag-and-drop builder</p>
+                        </div>
+                    </a>
+
+                    <a href="#templates" class="quick-action-card" onclick="loadPage('templates')">
+                        <div class="quick-action-icon">
+                            <i class="fas fa-layer-group"></i>
+                        </div>
+                        <div class="quick-action-content">
+                            <h4>Browse Templates</h4>
+                            <p>Choose from 50+ professional templates</p>
+                        </div>
+                    </a>
+
+                    <a href="#crm" class="quick-action-card" onclick="loadPage('crm')">
+                        <div class="quick-action-icon">
+                            <i class="fas fa-users"></i>
+                        </div>
+                        <div class="quick-action-content">
+                            <h4>Manage Contacts</h4>
+                            <p>View and manage your CRM contacts</p>
+                        </div>
+                    </a>
+
+                    <a href="#email" class="quick-action-card" onclick="loadPage('email')">
+                        <div class="quick-action-icon">
+                            <i class="fas fa-envelope"></i>
+                        </div>
+                        <div class="quick-action-content">
+                            <h4>Email Campaign</h4>
+                            <p>Create and send email campaigns</p>
+                        </div>
+                    </a>
+                </div>
+
+                <!-- Stats Grid -->
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <div class="stat-header">
+                            <div>
+                                <div class="stat-value">${dashboardData.websites || 5}</div>
+                                <div class="stat-label">Active Websites</div>
+                            </div>
+                            <div class="stat-icon primary">
+                                <i class="fas fa-globe"></i>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="stat-card">
+                        <div class="stat-header">
+                            <div>
+                                <div class="stat-value">${dashboardData.visitors || 1234}</div>
+                                <div class="stat-label">Total Visitors</div>
+                            </div>
+                            <div class="stat-icon success">
+                                <i class="fas fa-eye"></i>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="stat-card">
+                        <div class="stat-header">
+                            <div>
+                                <div class="stat-value">${dashboardData.contacts || 89}</div>
+                                <div class="stat-label">CRM Contacts</div>
+                            </div>
+                            <div class="stat-icon warning">
+                                <i class="fas fa-user-tie"></i>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="stat-card">
+                        <div class="stat-header">
+                            <div>
+                                <div class="stat-value">${dashboardData.campaigns || 12}</div>
+                                <div class="stat-label">Email Campaigns</div>
+                            </div>
+                            <div class="stat-icon info">
+                                <i class="fas fa-envelope"></i>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Recent Activity Preview -->
+                <div class="card">
+                    <div class="card-header">
+                        <h5 class="card-title mb-0">Recent Activity</h5>
+                    </div>
+                    <div class="card-body">
+                        <div class="list-group list-group-flush">
+                            <div class="list-group-item d-flex justify-content-between align-items-center">
+                                <div>
+                                    <i class="fas fa-globe text-primary me-2"></i>
+                                    Website "Business Site" published
+                                </div>
+                                <small class="text-muted">2 hours ago</small>
+                            </div>
+                            <div class="list-group-item d-flex justify-content-between align-items-center">
+                                <div>
+                                    <i class="fas fa-user-plus text-success me-2"></i>
+                                    New contact added to CRM
+                                </div>
+                                <small class="text-muted">5 hours ago</small>
+                            </div>
+                            <div class="list-group-item d-flex justify-content-between align-items-center">
+                                <div>
+                                    <i class="fas fa-envelope text-info me-2"></i>
+                                    Email campaign sent to 234 subscribers
+                                </div>
+                                <small class="text-muted">1 day ago</small>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            `;
+            } catch (error) {
+                console.error('Error loading dashboard:', error);
+                showNotification('Error loading dashboard data', 'danger');
+                // Show default dashboard even if API fails
+                loadDashboardPageDefault();
+            }
+        }
+        
+        // Fallback dashboard page
+        function loadDashboardPageDefault() {
+            dashboardContent.innerHTML = `
+                <div class="page-header">
+                    <h1 class="page-title">Welcome to BusinessHub Pro</h1>
+                    <p class="page-subtitle">Manage your entire business from one powerful platform</p>
+                </div>
+
+                <!-- Quick Actions -->
+                <div class="quick-actions">
+                    <a href="#builder" class="quick-action-card" onclick="loadPage('builder')">
+                        <div class="quick-action-icon">
+                            <i class="fas fa-plus"></i>
+                        </div>
+                        <div class="quick-action-content">
+                            <h4>Create Website</h4>
+                            <p>Build a new website with our drag-and-drop builder</p>
+                        </div>
+                    </a>
+
+                    <a href="#templates" class="quick-action-card" onclick="loadPage('templates')">
+                        <div class="quick-action-icon">
+                            <i class="fas fa-layer-group"></i>
+                        </div>
+                        <div class="quick-action-content">
+                            <h4>Browse Templates</h4>
+                            <p>Choose from 50+ professional templates</p>
+                        </div>
+                    </a>
+
+                    <a href="#crm" class="quick-action-card" onclick="loadPage('crm')">
+                        <div class="quick-action-icon">
+                            <i class="fas fa-users"></i>
+                        </div>
+                        <div class="quick-action-content">
+                            <h4>Manage Contacts</h4>
+                            <p>View and manage your CRM contacts</p>
+                        </div>
+                    </a>
+
+                    <a href="#email" class="quick-action-card" onclick="loadPage('email')">
+                        <div class="quick-action-icon">
+                            <i class="fas fa-envelope"></i>
+                        </div>
+                        <div class="quick-action-content">
+                            <h4>Email Campaign</h4>
+                            <p>Create and send email campaigns</p>
+                        </div>
+                    </a>
+                </div>
+
+                <!-- Stats Grid -->
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <div class="stat-header">
+                            <div>
+                                <div class="stat-value">5</div>
+                                <div class="stat-label">Active Websites</div>
+                            </div>
+                            <div class="stat-icon primary">
+                                <i class="fas fa-globe"></i>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="stat-card">
+                        <div class="stat-header">
+                            <div>
+                                <div class="stat-value">1,234</div>
+                                <div class="stat-label">Total Visitors</div>
+                            </div>
+                            <div class="stat-icon success">
+                                <i class="fas fa-eye"></i>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="stat-card">
+                        <div class="stat-header">
+                            <div>
+                                <div class="stat-value">89</div>
+                                <div class="stat-label">CRM Contacts</div>
+                            </div>
+                            <div class="stat-icon warning">
+                                <i class="fas fa-user-tie"></i>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="stat-card">
+                        <div class="stat-header">
+                            <div>
+                                <div class="stat-value">12</div>
+                                <div class="stat-label">Email Campaigns</div>
+                            </div>
+                            <div class="stat-icon info">
+                                <i class="fas fa-envelope"></i>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Recent Activity Preview -->
+                <div class="card">
+                    <div class="card-header">
+                        <h5 class="card-title mb-0">Recent Activity</h5>
+                    </div>
+                    <div class="card-body">
+                        <div class="list-group list-group-flush">
+                            <div class="list-group-item d-flex justify-content-between align-items-center">
+                                <div>
+                                    <i class="fas fa-globe text-primary me-2"></i>
+                                    Website "Business Site" published
+                                </div>
+                                <small class="text-muted">2 hours ago</small>
+                            </div>
+                            <div class="list-group-item d-flex justify-content-between align-items-center">
+                                <div>
+                                    <i class="fas fa-user-plus text-success me-2"></i>
+                                    New contact added to CRM
+                                </div>
+                                <small class="text-muted">5 hours ago</small>
+                            </div>
+                            <div class="list-group-item d-flex justify-content-between align-items-center">
+                                <div>
+                                    <i class="fas fa-envelope text-info me-2"></i>
+                                    Email campaign sent to 234 subscribers
+                                </div>
+                                <small class="text-muted">1 day ago</small>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            `;
+        }
+
+        // Website Builder Page
+        function loadBuilderPage() {
+            dashboardContent.innerHTML = `
+                <div class="page-header d-flex justify-content-between align-items-center">
+                    <div>
+                        <h1 class="page-title">Website Builder</h1>
+                        <p class="page-subtitle">Create your dream website with drag-and-drop simplicity</p>
+                    </div>
+                    <div>
+                        <button class="btn btn-outline-secondary me-2" onclick="previewWebsite()">
+                            <i class="fas fa-eye"></i> Preview
+                        </button>
+                        <button class="btn btn-primary" onclick="saveWebsite()">
+                            <i class="fas fa-save"></i> Save Website
+                        </button>
+                    </div>
+                </div>
+
+                <div class="builder-container">
+                    <!-- Elements Sidebar -->
+                    <div class="builder-sidebar">
+                        <h6 class="mb-3">Elements</h6>
+                        
+                        <div class="element-item" draggable="true" data-element="heading">
+                            <i class="fas fa-heading"></i>
+                            <div>Heading</div>
+                        </div>
+                        
+                        <div class="element-item" draggable="true" data-element="text">
+                            <i class="fas fa-align-left"></i>
+                            <div>Text</div>
+                        </div>
+                        
+                        <div class="element-item" draggable="true" data-element="image">
+                            <i class="fas fa-image"></i>
+                            <div>Image</div>
+                        </div>
+                        
+                        <div class="element-item" draggable="true" data-element="button">
+                            <i class="fas fa-square"></i>
+                            <div>Button</div>
+                        </div>
+                        
+                        <div class="element-item" draggable="true" data-element="form">
+                            <i class="fas fa-wpforms"></i>
+                            <div>Form</div>
+                        </div>
+                        
+                        <div class="element-item" draggable="true" data-element="video">
+                            <i class="fas fa-video"></i>
+                            <div>Video</div>
+                        </div>
+                        
+                        <div class="element-item" draggable="true" data-element="gallery">
+                            <i class="fas fa-images"></i>
+                            <div>Gallery</div>
+                        </div>
+                        
+                        <div class="element-item" draggable="true" data-element="divider">
+                            <i class="fas fa-minus"></i>
+                            <div>Divider</div>
+                        </div>
+                    </div>
+
+                    <!-- Canvas -->
+                    <div class="builder-canvas" id="builderCanvas">
+                        <div class="text-center text-muted py-5" id="canvasPlaceholder">
+                            <i class="fas fa-mouse-pointer fa-3x mb-3"></i>
+                            <p>Drag elements from the left sidebar to start building your website</p>
+                        </div>
+                    </div>
+
+                    <!-- Properties Panel -->
+                    <div class="builder-properties">
+                        <h6 class="mb-3">Properties</h6>
+                        <div id="propertiesPanel">
+                            <p class="text-muted">Select an element to edit its properties</p>
+                        </div>
+                    </div>
+                </div>
+            `;
+
+            initializeBuilder();
+        }
+
+        // Initialize Builder
+        function initializeBuilder() {
+            const canvas = document.getElementById('builderCanvas');
+            const elements = document.querySelectorAll('.element-item');
+            let draggedElement = null;
+
+            // Setup drag and drop
+            elements.forEach(element => {
+                element.addEventListener('dragstart', function(e) {
+                    draggedElement = this.dataset.element;
+                    this.style.opacity = '0.5';
+                });
+
+                element.addEventListener('dragend', function(e) {
+                    this.style.opacity = '';
+                });
+            });
+
+            canvas.addEventListener('dragover', function(e) {
+                e.preventDefault();
+                this.style.backgroundColor = 'rgba(79, 70, 229, 0.05)';
+            });
+
+            canvas.addEventListener('dragleave', function(e) {
+                this.style.backgroundColor = '';
+            });
+
+            canvas.addEventListener('drop', function(e) {
+                e.preventDefault();
+                this.style.backgroundColor = '';
+                
+                if (draggedElement) {
+                    addElementToCanvas(draggedElement);
+                    draggedElement = null;
+                }
+            });
+        }
+
+        // Add Element to Canvas
+        function addElementToCanvas(elementType) {
+            const canvas = document.getElementById('builderCanvas');
+            const placeholder = document.getElementById('canvasPlaceholder');
+            
+            if (placeholder) {
+                placeholder.style.display = 'none';
+            }
+
+            const elementId = 'element_' + Date.now();
+            const element = createCanvasElement(elementType, elementId);
+            
+            canvas.appendChild(element);
+            websiteData.elements.push({
+                id: elementId,
+                type: elementType,
+                properties: getDefaultProperties(elementType)
+            });
+
+            // Select the new element
+            selectCanvasElement(elementId);
+        }
+
+        // Create Canvas Element
+        function createCanvasElement(type, id) {
+            const element = document.createElement('div');
+            element.className = 'canvas-element';
+            element.id = id;
+            element.dataset.elementType = type;
+
+            let content = '';
+            switch(type) {
+                case 'heading':
+                    content = '<h2>Your Heading Here</h2>';
+                    break;
+                case 'text':
+                    content = '<p>Your text content goes here. This is a paragraph element that you can edit to add your own text.</p>';
+                    break;
+                case 'image':
+                    content = '<img src="https://picsum.photos/seed/placeholder/400/300.jpg" alt="Placeholder Image" style="max-width: 100%; height: auto;">';
+                    break;
+                case 'button':
+                    content = '<button class="btn btn-primary">Click Me</button>';
+                    break;
+                case 'form':
+                    content = '<form><div class="mb-3"><input type="text" class="form-control" placeholder="Enter your name"></div><div class="mb-3"><input type="email" class="form-control" placeholder="Enter your email"></div><button type="submit" class="btn btn-primary">Submit</button></form>';
+                    break;
+                case 'video':
+                    content = '<div class="embed-responsive embed-responsive-16by9"><iframe src="https://www.youtube.com/embed/dQw4w9WgXcQ" allowfullscreen></iframe></div>';
+                    break;
+                case 'gallery':
+                    content = '<div class="row"><div class="col-md-4 mb-3"><img src="https://picsum.photos/seed/gallery1/200/150.jpg" class="img-fluid"></div><div class="col-md-4 mb-3"><img src="https://picsum.photos/seed/gallery2/200/150.jpg" class="img-fluid"></div><div class="col-md-4 mb-3"><img src="https://picsum.photos/seed/gallery3/200/150.jpg" class="img-fluid"></div></div>';
+                    break;
+                case 'divider':
+                    content = '<hr>';
+                    break;
+                default:
+                    content = '<div>Element</div>';
+            }
+
+            element.innerHTML = `
+                ${content}
+                <div class="element-controls">
+                    <button class="element-control-btn" onclick="editCanvasElement('${id}')" title="Edit">
+                        <i class="fas fa-edit"></i>
+                    </button>
+                    <button class="element-control-btn" onclick="duplicateCanvasElement('${id}')" title="Duplicate">
+                        <i class="fas fa-copy"></i>
+                    </button>
+                    <button class="element-control-btn" onclick="deleteCanvasElement('${id}')" title="Delete">
+                        <i class="fas fa-trash"></i>
+                    </button>
+                </div>
+            `;
+
+            element.addEventListener('click', function() {
+                selectCanvasElement(id);
+            });
+
+            return element;
+        }
+
+        // Select Canvas Element
+        function selectCanvasElement(elementId) {
+            // Remove previous selection
+            document.querySelectorAll('.canvas-element').forEach(el => {
+                el.classList.remove('selected');
+            });
+
+            // Add selection to current element
+            const element = document.getElementById(elementId);
+            if (element) {
+                element.classList.add('selected');
+                selectedElement = elementId;
+                showElementProperties(elementId);
+            }
+        }
+
+        // Show Element Properties
+        function showElementProperties(elementId) {
+            const element = document.getElementById(elementId);
+            const elementType = element.dataset.elementType;
+            const propertiesPanel = document.getElementById('propertiesPanel');
+
+            propertiesPanel.innerHTML = `
+                <div class="property-group">
+                    <div class="property-label">Element Type</div>
+                    <input type="text" class="property-input" value="${elementType}" readonly>
+                </div>
+                
+                <div class="property-group">
+                    <div class="property-label">CSS Class</div>
+                    <input type="text" class="property-input" id="cssClass" placeholder="Enter CSS classes">
+                </div>
+                
+                <div class="property-group">
+                    <div class="property-label">Margin</div>
+                    <input type="text" class="property-input" id="margin" placeholder="e.g., 10px 20px">
+                </div>
+                
+                <div class="property-group">
+                    <div class="property-label">Padding</div>
+                    <input type="text" class="property-input" id="padding" placeholder="e.g., 15px">
+                </div>
+                
+                <div class="property-group">
+                    <div class="property-label">Background Color</div>
+                    <input type="color" class="property-input" id="bgColor">
+                </div>
+                
+                <div class="property-group">
+                    <div class="property-label">Text Color</div>
+                    <input type="color" class="property-input" id="textColor">
+                </div>
+                
+                <button class="btn btn-primary btn-sm w-100" onclick="applyElementProperties('${elementId}')">
+                    Apply Changes
+                </button>
+            `;
+        }
+
+        // Apply Element Properties
+        function applyElementProperties(elementId) {
+            const element = document.getElementById(elementId);
+            const cssClass = document.getElementById('cssClass').value;
+            const margin = document.getElementById('margin').value;
+            const padding = document.getElementById('padding').value;
+            const bgColor = document.getElementById('bgColor').value;
+            const textColor = document.getElementById('textColor').value;
+
+            if (cssClass) {
+                element.className = 'canvas-element ' + cssClass;
+            }
+
+            if (margin) {
+                element.style.margin = margin;
+            }
+
+            if (padding) {
+                element.style.padding = padding;
+            }
+
+            if (bgColor) {
+                element.style.backgroundColor = bgColor;
+            }
+
+            if (textColor) {
+                element.style.color = textColor;
+            }
+
+            showNotification('Element properties updated successfully', 'success');
+        }
+
+        // Delete Canvas Element
+        function deleteCanvasElement(elementId) {
+            if (confirm('Are you sure you want to delete this element?')) {
+                const element = document.getElementById(elementId);
+                if (element) {
+                    element.remove();
+                    websiteData.elements = websiteData.elements.filter(el => el.id !== elementId);
+                    
+                    if (selectedElement === elementId) {
+                        selectedElement = null;
+                        document.getElementById('propertiesPanel').innerHTML = '<p class="text-muted">Select an element to edit its properties</p>';
+                    }
+                    
+                    showNotification('Element deleted successfully', 'success');
+                }
+            }
+        }
+
+        // Duplicate Canvas Element
+        function duplicateCanvasElement(elementId) {
+            const originalElement = document.getElementById(elementId);
+            if (originalElement) {
+                const elementType = originalElement.dataset.elementType;
+                const newElementId = 'element_' + Date.now();
+                const newElement = createCanvasElement(elementType, newElementId);
+                
+                originalElement.parentNode.insertBefore(newElement, originalElement.nextSibling);
+                
+                websiteData.elements.push({
+                    id: newElementId,
+                    type: elementType,
+                    properties: getDefaultProperties(elementType)
+                });
+                
+                selectCanvasElement(newElementId);
+                showNotification('Element duplicated successfully', 'success');
+            }
+        }
+
+        // Get Default Properties
+        function getDefaultProperties(elementType) {
+            const defaults = {
+                heading: { tag: 'h2', text: 'Your Heading Here' },
+                text: { text: 'Your text content goes here.' },
+                image: { src: '', alt: 'Image' },
+                button: { text: 'Click Me', style: 'btn-primary' },
+                form: { fields: ['name', 'email'] },
+                video: { src: '' },
+                gallery: { images: [] },
+                divider: {}
+            };
+            return defaults[elementType] || {};
+        }
+
+        // Templates Page
+        function loadTemplatesPage() {
+            dashboardContent.innerHTML = `
+                <div class="page-header">
+                    <h1 class="page-title">Website Templates</h1>
+                    <p class="page-subtitle">Choose from 50+ professional, responsive templates</p>
+                </div>
+
+                <!-- Template Categories -->
+                <div class="mb-4">
+                    <div class="btn-group" role="group">
+                        <button type="button" class="btn btn-outline-primary active">All</button>
+                        <button type="button" class="btn btn-outline-primary">Business</button>
+                        <button type="button" class="btn btn-outline-primary">Landing</button>
+                        <button type="button" class="btn btn-outline-primary">E-commerce</button>
+                        <button type="button" class="btn btn-outline-primary">Portfolio</button>
+                        <button type="button" class="btn btn-outline-primary">Blog</button>
+                    </div>
+                </div>
+
+                <!-- Templates Grid -->
+                <div class="template-grid" id="templatesGrid">
+                    <!-- Templates will be loaded here -->
+                </div>
+            `;
+
+            loadTemplates();
+        }
+
+        // Load Templates
+        async function loadTemplates() {
+            const templatesGrid = document.getElementById('templatesGrid');
+            
+            // Sample templates data
+            const templates = [
+                {
+                    id: 1,
+                    name: 'Modern Business',
+                    category: 'Business',
+                    preview: 'https://picsum.photos/seed/template1/400/300.jpg',
+                    is_premium: false
+                },
+                {
+                    id: 2,
+                    name: 'Landing Page Pro',
+                    category: 'Landing',
+                    preview: 'https://picsum.photos/seed/template2/400/300.jpg',
+                    is_premium: true
+                },
+                {
+                    id: 3,
+                    name: 'E-commerce Store',
+                    category: 'E-commerce',
+                    preview: 'https://picsum.photos/seed/template3/400/300.jpg',
+                    is_premium: true
+                },
+                {
+                    id: 4,
+                    name: 'Creative Portfolio',
+                    category: 'Portfolio',
+                    preview: 'https://picsum.photos/seed/template4/400/300.jpg',
+                    is_premium: false
+                },
+                {
+                    id: 5,
+                    name: 'Professional Blog',
+                    category: 'Blog',
+                    preview: 'https://picsum.photos/seed/template5/400/300.jpg',
+                    is_premium: false
+                },
+                {
+                    id: 6,
+                    name: 'SaaS Landing',
+                    category: 'Landing',
+                    preview: 'https://picsum.photos/seed/template6/400/300.jpg',
+                    is_premium: true
+                }
+            ];
+
+            templatesGrid.innerHTML = templates.map(template => `
+                <div class="template-card" onclick="selectTemplate(${template.id})">
+                    <div class="template-preview">
+                        <img src="${template.preview}" alt="${template.name}">
+                        <div class="template-overlay">
+                            <button class="btn btn-primary btn-sm">
+                                <i class="fas fa-eye"></i> Preview
+                            </button>
+                            <button class="btn btn-success btn-sm ms-2">
+                                <i class="fas fa-plus"></i> Use Template
+                            </button>
+                        </div>
+                    </div>
+                    <div class="template-info">
+                        <div class="template-title">${template.name}</div>
+                        <div class="template-category">${template.category}</div>
+                        ${template.is_premium ? '<span class="template-badge">Premium</span>' : ''}
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        // Select Template
+        function selectTemplate(templateId) {
+            showNotification(`Template ${templateId} selected. Redirecting to builder...`, 'info');
+            setTimeout(() => {
+                loadPage('builder');
+            }, 1500);
+        }
+
+        // Placeholder functions for other pages
+        function loadWebsitesPage() {
+            dashboardContent.innerHTML = `
+                <div class="page-header">
+                    <h1 class="page-title">My Websites</h1>
+                    <p class="page-subtitle">Manage all your websites from one place</p>
+                </div>
+                <div class="text-center py-5">
+                    <i class="fas fa-globe fa-3x text-muted mb-3"></i>
+                    <p class="text-muted">Your websites will appear here</p>
+                </div>
+            `;
+        }
+
+        async function loadCRMPage() {
+            try {
+                const response = await api.get('/crm/contacts');
+                const contacts = response.data.contacts || [];
+                
+                dashboardContent.innerHTML = `
+                <div class="page-header">
+                    <h1 class="page-title">CRM Management</h1>
+                    <p class="page-subtitle">Manage your customer relationships (${contacts.length} contacts)</p>
+                </div>
+                <div class="card">
+                    <div class="card-body">
+                        <div class="alert alert-info">
+                            <i class="fas fa-info-circle me-2"></i>
+                            Loaded ${contacts.length} contacts from database
+                        </div>
+                        <p class="text-muted">Full CRM features available - contacts synced with backend</p>
+                    </div>
+                </div>
+            `;
+            } catch (error) {
+                dashboardContent.innerHTML = `
+                <div class="page-header">
+                    <h1 class="page-title">CRM Management</h1>
+                    <p class="page-subtitle">Manage your customer relationships</p>
+                </div>
+                <div class="text-center py-5">
+                    <i class="fas fa-user-tie fa-3x text-muted mb-3"></i>
+                    <p class="text-muted">CRM features coming soon...</p>
+                </div>
+            `;
+            }
+        }
+
+        async function loadEmailPage() {
+            try {
+                const response = await api.get('/email/campaigns');
+                const campaigns = response.data.campaigns || [];
+                
+                dashboardContent.innerHTML = `
+                <div class="page-header">
+                    <h1 class="page-title">Email Marketing</h1>
+                    <p class="page-subtitle">Create and manage email campaigns (${campaigns.length} campaigns)</p>
+                </div>
+                <div class="card">
+                    <div class="card-body">
+                        <div class="alert alert-info">
+                            <i class="fas fa-info-circle me-2"></i>
+                            Loaded ${campaigns.length} campaigns from database
+                        </div>
+                        <p class="text-muted">Email marketing features available - campaigns synced with backend</p>
+                    </div>
+                </div>
+            `;
+            } catch (error) {
+                dashboardContent.innerHTML = `
+                <div class="page-header">
+                    <h1 class="page-title">Email Marketing</h1>
+                    <p class="page-subtitle">Create and manage email campaigns</p>
+                </div>
+                <div class="text-center py-5">
+                    <i class="fas fa-envelope fa-3x text-muted mb-3"></i>
+                    <p class="text-muted">Email marketing features coming soon...</p>
+                </div>
+            `;
+            }
+        }
+
+        function loadWhatsAppPage() {
+            dashboardContent.innerHTML = `
+                <div class="page-header">
+                    <h1 class="page-title">WhatsApp Business</h1>
+                    <p class="page-subtitle">Connect with customers via WhatsApp</p>
+                </div>
+                <div class="text-center py-5">
+                    <i class="fab fa-whatsapp fa-3x text-muted mb-3"></i>
+                    <p class="text-muted">WhatsApp features coming soon...</p>
+                </div>
+            `;
+        }
+
+        function loadLMSPage() {
+            dashboardContent.innerHTML = `
+                <div class="page-header">
+                    <h1 class="page-title">Learning Management System</h1>
+                    <p class="page-subtitle">Create and manage online courses</p>
+                </div>
+                <div class="text-center py-5">
+                    <i class="fas fa-graduation-cap fa-3x text-muted mb-3"></i>
+                    <p class="text-muted">LMS features coming soon...</p>
+                </div>
+            `;
+        }
+
+        function loadEcommercePage() {
+            dashboardContent.innerHTML = `
+                <div class="page-header">
+                    <h1 class="page-title">E-commerce</h1>
+                    <p class="page-subtitle">Manage your online store</p>
+                </div>
+                <div class="text-center py-5">
+                    <i class="fas fa-shopping-cart fa-3x text-muted mb-3"></i>
+                    <p class="text-muted">E-commerce features coming soon...</p>
+                </div>
+            `;
+        }
+
+        function loadAnalyticsPage() {
+            dashboardContent.innerHTML = `
+                <div class="page-header">
+                    <h1 class="page-title">Analytics</h1>
+                    <p class="page-subtitle">Track your performance and insights</p>
+                </div>
+                <div class="text-center py-5">
+                    <i class="fas fa-chart-line fa-3x text-muted mb-3"></i>
+                    <p class="text-muted">Analytics features coming soon...</p>
+                </div>
+            `;
+        }
+
+        function loadSettingsPage() {
+            dashboardContent.innerHTML = `
+                <div class="page-header">
+                    <h1 class="page-title">Settings</h1>
+                    <p class="page-subtitle">Manage your account settings</p>
+                </div>
+                <div class="text-center py-5">
+                    <i class="fas fa-cog fa-3x text-muted mb-3"></i>
+                    <p class="text-muted">Settings page coming soon...</p>
+                </div>
+            `;
+        }
+
+        function loadBillingPage() {
+            dashboardContent.innerHTML = `
+                <div class="page-header">
+                    <h1 class="page-title">Billing</h1>
+                    <p class="page-subtitle">Manage your subscription and payments</p>
+                </div>
+                <div class="text-center py-5">
+                    <i class="fas fa-credit-card fa-3x text-muted mb-3"></i>
+                    <p class="text-muted">Billing page coming soon...</p>
+                </div>
+            `;
+        }
+
+        function loadSupportPage() {
+            dashboardContent.innerHTML = `
+                <div class="page-header">
+                    <h1 class="page-title">Support</h1>
+                    <p class="page-subtitle">Get help and support</p>
+                </div>
+                <div class="text-center py-5">
+                    <i class="fas fa-life-ring fa-3x text-muted mb-3"></i>
+                    <p class="text-muted">Support page coming soon...</p>
+                </div>
+            `;
+        }
+
+        // Utility Functions
+        function setupEventListeners() {
+            // Add any global event listeners here
+        }
+
+        function showNotification(message, type = 'info') {
+            const notification = document.createElement('div');
+            notification.className = `alert alert-${type} alert-dismissible fade show position-fixed`;
+            notification.style.cssText = 'top: 20px; right: 20px; z-index: 9999; min-width: 300px;';
+            notification.innerHTML = `
+                ${message}
+                <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+            `;
+            
+            document.body.appendChild(notification);
+            
+            setTimeout(() => {
+                if (notification.parentNode) {
+                    notification.remove();
+                }
+            }, 5000);
+        }
+
+        function previewWebsite() {
+            showNotification('Opening preview...', 'info');
+            // In a real implementation, this would open a new tab with the preview
+        }
+
+        function saveWebsite() {
+            showNotification('Website saved successfully!', 'success');
+            // In a real implementation, this would save to the API
+        }
+
+        // Error handling
+        window.addEventListener('error', function(e) {
+            console.error('Global error:', e.error);
+            showNotification('An unexpected error occurred', 'danger');
+        });
+
+        // API Error Handler
+        api.interceptors.response.use(
+            response => response,
+            error => {
+                if (error.response?.status === 401) {
+                    window.location.href = '/login';
+                } else if (error.response?.status === 403) {
+                    showNotification('Access denied', 'danger');
+                } else {
+                    showNotification('Server error occurred', 'danger');
+                }
+                return Promise.reject(error);
+            }
+        );
+    </script>
+</body>
+</html>

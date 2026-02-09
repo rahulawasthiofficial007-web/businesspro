@@ -1,0 +1,618 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BusinessHub Pro - Complete Business Management SaaS</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/animate.css@4.1.1/animate.min.css" rel="stylesheet">
+    <style>
+        :root {
+            --primary-color: #4f46e5;
+            --secondary-color: #7c3aed;
+            --success-color: #10b981;
+            --danger-color: #ef4444;
+            --warning-color: #f59e0b;
+            --info-color: #3b82f6;
+            --dark-color: #1f2937;
+            --light-color: #f9fafb;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        /* Navigation */
+        .navbar {
+            background: rgba(255, 255, 255, 0.95) !important;
+            backdrop-filter: blur(10px);
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .navbar-brand {
+            font-weight: 700;
+            font-size: 1.5rem;
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .nav-link {
+            font-weight: 500;
+            color: var(--dark-color) !important;
+            transition: all 0.3s ease;
+        }
+
+        .nav-link:hover {
+            color: var(--primary-color) !important;
+            transform: translateY(-2px);
+        }
+
+        /* Hero Section */
+        .hero {
+            padding: 80px 0;
+            text-align: center;
+            color: white;
+        }
+
+        .hero h1 {
+            font-size: 3.5rem;
+            font-weight: 800;
+            margin-bottom: 20px;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.2);
+        }
+
+        .hero p {
+            font-size: 1.5rem;
+            margin-bottom: 40px;
+            opacity: 0.95;
+        }
+
+        .cta-button {
+            padding: 15px 40px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            border-radius: 50px;
+            margin: 10px;
+            transition: all 0.3s ease;
+            border: none;
+        }
+
+        .cta-button-primary {
+            background: white;
+            color: var(--primary-color);
+        }
+
+        .cta-button-primary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+            color: var(--primary-color);
+        }
+
+        .cta-button-secondary {
+            background: transparent;
+            color: white;
+            border: 2px solid white;
+        }
+
+        .cta-button-secondary:hover {
+            background: white;
+            color: var(--primary-color);
+        }
+
+        /* Features Section */
+        .features {
+            padding: 80px 0;
+            background: white;
+        }
+
+        .section-title {
+            font-size: 2.5rem;
+            font-weight: 800;
+            color: var(--dark-color);
+            margin-bottom: 50px;
+            text-align: center;
+        }
+
+        .feature-card {
+            padding: 30px;
+            border-radius: 15px;
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            transition: all 0.3s ease;
+            border: none;
+            height: 100%;
+        }
+
+        .feature-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 40px rgba(79, 70, 229, 0.2);
+        }
+
+        .feature-icon {
+            font-size: 2.5rem;
+            color: var(--primary-color);
+            margin-bottom: 20px;
+        }
+
+        .feature-card h5 {
+            color: var(--dark-color);
+            font-weight: 700;
+            margin-bottom: 15px;
+        }
+
+        .feature-card p {
+            color: #6b7280;
+            line-height: 1.6;
+        }
+
+        /* Modules Grid */
+        .modules {
+            padding: 80px 0;
+            background: #f9fafb;
+        }
+
+        .module-item {
+            padding: 25px;
+            background: white;
+            border-radius: 12px;
+            margin-bottom: 25px;
+            transition: all 0.3s ease;
+            border-left: 4px solid var(--primary-color);
+            cursor: pointer;
+        }
+
+        .module-item:hover {
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            transform: translateX(10px);
+        }
+
+        .module-icon {
+            font-size: 2rem;
+            color: var(--primary-color);
+            margin-right: 15px;
+        }
+
+        .module-item h6 {
+            font-weight: 700;
+            color: var(--dark-color);
+            margin-bottom: 8px;
+        }
+
+        .module-item p {
+            color: #6b7280;
+            font-size: 0.95rem;
+            margin: 0;
+        }
+
+        /* Dashboard Links */
+        .dashboard-section {
+            padding: 60px 0;
+            background: white;
+        }
+
+        .dashboard-card {
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            color: white;
+            padding: 40px;
+            border-radius: 15px;
+            text-align: center;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            display: block;
+        }
+
+        .dashboard-card:hover {
+            transform: scale(1.05);
+            box-shadow: 0 20px 40px rgba(79, 70, 229, 0.3);
+            color: white;
+        }
+
+        .dashboard-card i {
+            font-size: 3rem;
+            margin-bottom: 20px;
+        }
+
+        .dashboard-card h4 {
+            font-weight: 700;
+            margin-bottom: 10px;
+        }
+
+        /* Footer */
+        footer {
+            background: var(--dark-color);
+            color: white;
+            padding: 40px 0;
+            text-align: center;
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 40px;
+            margin-bottom: 40px;
+            text-align: left;
+        }
+
+        .footer-section h5 {
+            font-weight: 700;
+            margin-bottom: 20px;
+        }
+
+        .footer-section a {
+            color: #d1d5db;
+            text-decoration: none;
+            display: block;
+            margin-bottom: 10px;
+            transition: all 0.3s ease;
+        }
+
+        .footer-section a:hover {
+            color: white;
+            padding-left: 5px;
+        }
+
+        .divider {
+            border-top: 1px solid #374151;
+            padding-top: 20px;
+        }
+
+        /* Animations */
+        @keyframes slideInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .animate-on-scroll {
+            opacity: 0;
+            animation: slideInUp 0.6s ease-out forwards;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 2rem;
+            }
+
+            .hero p {
+                font-size: 1.1rem;
+            }
+
+            .section-title {
+                font-size: 1.8rem;
+            }
+
+            .module-item {
+                margin-bottom: 15px;
+            }
+        }
+
+        .status-badge {
+            display: inline-block;
+            padding: 5px 15px;
+            background: var(--success-color);
+            color: white;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            margin-top: 10px;
+        }
+
+        .highlight {
+            background: linear-gradient(120deg, rgba(79, 70, 229, 0.1), rgba(124, 58, 237, 0.1));
+            padding: 2px 6px;
+            border-radius: 4px;
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar navbar-expand-lg">
+        <div class="container-lg">
+            <a class="navbar-brand" href="/">
+                <i class="fas fa-rocket"></i> BusinessHub Pro
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item"><a class="nav-link" href="#features">Features</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#modules">Modules</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#dashboards">Dashboards</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#docs">Docs</a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="container-lg">
+            <h1 class="animate__animated animate__fadeInDown">Complete Business Management SaaS</h1>
+            <p class="animate__animated animate__fadeInUp">All-in-one platform with CRM, Email Marketing, Payments, LMS, ERP, WhatsApp, and 10+ more modules</p>
+            <div class="animate__animated animate__fadeInUp animate__delay-1s">
+                <button class="cta-button cta-button-primary" onclick="window.location.href='/dashboard'">
+                    <i class="fas fa-sign-in-alt"></i> Go to Dashboard
+                </button>
+                <button class="cta-button cta-button-secondary" onclick="document.getElementById('features').scrollIntoView({behavior: 'smooth'})">
+                    <i class="fas fa-arrow-down"></i> Learn More
+                </button>
+            </div>
+            <div style="margin-top: 30px;">
+                <span class="status-badge"><i class="fas fa-check-circle"></i> Production Ready</span>
+                <span class="status-badge" style="background: var(--info-color); margin-left: 10px;">
+                    <i class="fas fa-database"></i> 15+ Modules
+                </span>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section class="features" id="features">
+        <div class="container-lg">
+            <h2 class="section-title"><i class="fas fa-star"></i> Key Features</h2>
+            <div class="row">
+                <div class="col-md-6 col-lg-4 mb-4">
+                    <div class="feature-card">
+                        <div class="feature-icon"><i class="fas fa-users"></i></div>
+                        <h5>Complete CRM</h5>
+                        <p>Manage contacts, leads, deals, and customer interactions in one place with advanced analytics.</p>
+                    </div>
+                </div>
+                <div class="col-md-6 col-lg-4 mb-4">
+                    <div class="feature-card">
+                        <div class="feature-icon"><i class="fas fa-envelope"></i></div>
+                        <h5>Email Marketing</h5>
+                        <p>Create campaigns, automate sequences, track engagement, and grow your subscribers.</p>
+                    </div>
+                </div>
+                <div class="col-md-6 col-lg-4 mb-4">
+                    <div class="feature-card">
+                        <div class="feature-icon"><i class="fas fa-credit-card"></i></div>
+                        <h5>Payment Gateway</h5>
+                        <p>Accept payments from multiple gateways: Stripe, PayPal, Razorpay, and more.</p>
+                    </div>
+                </div>
+                <div class="col-md-6 col-lg-4 mb-4">
+                    <div class="feature-card">
+                        <div class="feature-icon"><i class="fas fa-graduation-cap"></i></div>
+                        <h5>Learning Management</h5>
+                        <p>Create courses, manage students, track progress, and deliver online education.</p>
+                    </div>
+                </div>
+                <div class="col-md-6 col-lg-4 mb-4">
+                    <div class="feature-card">
+                        <div class="feature-icon"><i class="fas fa-comments"></i></div>
+                        <h5>WhatsApp Business</h5>
+                        <p>Send messages, create campaigns, and integrate chatbots with WhatsApp API.</p>
+                    </div>
+                </div>
+                <div class="col-md-6 col-lg-4 mb-4">
+                    <div class="feature-card">
+                        <div class="feature-icon"><i class="fas fa-chart-line"></i></div>
+                        <h5>Advanced Analytics</h5>
+                        <p>Real-time dashboards, custom reports, and business intelligence across all services.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Modules Section -->
+    <section class="modules" id="modules">
+        <div class="container-lg">
+            <h2 class="section-title"><i class="fas fa-cube"></i> Complete Module List</h2>
+            <div class="row">
+                <div class="col-md-6 col-lg-4">
+                    <div class="module-item">
+                        <i class="fas fa-users module-icon"></i>
+                        <h6>CRM System</h6>
+                        <p>Customer relationship management with contact, lead, and deal tracking</p>
+                    </div>
+                    <div class="module-item">
+                        <i class="fas fa-envelope module-icon"></i>
+                        <h6>Email Marketing</h6>
+                        <p>Campaign creation, automation, and analytics for email communications</p>
+                    </div>
+                    <div class="module-item">
+                        <i class="fas fa-link module-icon"></i>
+                        <h6>Affiliate System</h6>
+                        <p>Manage affiliates, track commissions, and scale your partner network</p>
+                    </div>
+                    <div class="module-item">
+                        <i class="fas fa-globe module-icon"></i>
+                        <h6>Website Builder</h6>
+                        <p>Drag-and-drop website creation with 50+ templates and customization</p>
+                    </div>
+                </div>
+                <div class="col-md-6 col-lg-4">
+                    <div class="module-item">
+                        <i class="fas fa-graduation-cap module-icon"></i>
+                        <h6>Learning Management</h6>
+                        <p>Create and manage courses, track student progress, and deliver education</p>
+                    </div>
+                    <div class="module-item">
+                        <i class="fas fa-credit-card module-icon"></i>
+                        <h6>Payment Gateway</h6>
+                        <p>Multi-gateway payment processing with Stripe, PayPal, Razorpay integration</p>
+                    </div>
+                    <div class="module-item">
+                        <i class="fas fa-comments module-icon"></i>
+                        <h6>WhatsApp Business</h6>
+                        <p>Real-time messaging, campaigns, and chatbot integration via WhatsApp API</p>
+                    </div>
+                    <div class="module-item">
+                        <i class="fas fa-store module-icon"></i>
+                        <h6>E-Commerce</h6>
+                        <p>Product catalog, shopping cart, orders, and inventory management</p>
+                    </div>
+                </div>
+                <div class="col-md-6 col-lg-4">
+                    <div class="module-item">
+                        <i class="fas fa-chart-line module-icon"></i>
+                        <h6>ERP Features</h6>
+                        <p>Enterprise resource planning with financial tracking and resource management</p>
+                    </div>
+                    <div class="module-item">
+                        <i class="fas fa-share-alt module-icon"></i>
+                        <h6>Social Media Integration</h6>
+                        <p>Connect with Facebook, Instagram, Google, and manage social presence</p>
+                    </div>
+                    <div class="module-item">
+                        <i class="fas fa-file-contract module-icon"></i>
+                        <h6>Legal Pages</h6>
+                        <p>Auto-generated legal documents including Terms, Privacy Policy, and more</p>
+                    </div>
+                    <div class="module-item">
+                        <i class="fas fa-database module-icon"></i>
+                        <h6>Admin Dashboard</h6>
+                        <p>Complete system administration and user management interface</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Dashboards Section -->
+    <section class="dashboard-section" id="dashboards">
+        <div class="container-lg">
+            <h2 class="section-title"><i class="fas fa-tv"></i> Access Dashboards</h2>
+            <div class="row g-4">
+                <div class="col-md-6">
+                    <a href="/dashboard" class="dashboard-card">
+                        <i class="fas fa-user"></i>
+                        <h4>Client Dashboard</h4>
+                        <p>Manage your account, campaigns, analytics, and all business operations</p>
+                        <span class="status-badge" style="background: rgba(255,255,255,0.2); margin-top: 20px;">
+                            <i class="fas fa-arrow-right"></i> Access Now
+                        </span>
+                    </a>
+                </div>
+                <div class="col-md-6">
+                    <a href="/admin" class="dashboard-card">
+                        <i class="fas fa-shield-alt"></i>
+                        <h4>Admin Dashboard</h4>
+                        <p>Administer users, services, system settings, and monitor platform health</p>
+                        <span class="status-badge" style="background: rgba(255,255,255,0.2); margin-top: 20px;">
+                            <i class="fas fa-arrow-right"></i> Access Now
+                        </span>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- API Documentation Section -->
+    <section class="features" id="docs">
+        <div class="container-lg">
+            <h2 class="section-title"><i class="fas fa-book"></i> Developer Resources</h2>
+            <div class="row">
+                <div class="col-lg-8 mx-auto">
+                    <div style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); color: white; padding: 40px; border-radius: 15px;">
+                        <h4><i class="fas fa-code"></i> API Documentation</h4>
+                        <p style="margin-top: 15px;">Full RESTful API with 50+ endpoints for all modules. Complete OpenAPI/Swagger documentation available.</p>
+                        <a href="/api-docs" class="btn btn-light" style="margin-top: 20px;">
+                            <i class="fas fa-arrow-right"></i> View API Docs
+                        </a>
+                    </div>
+
+                    <div style="background: #f9fafb; color: var(--dark-color); padding: 40px; border-radius: 15px; margin-top: 30px;">
+                        <h4><i class="fas fa-bolt"></i> Quick Start</h4>
+                        <p style="margin-top: 15px;">Get started in minutes with our comprehensive setup guide and code examples.</p>
+                        <pre style="background: #1f2937; color: #e5e7eb; padding: 20px; border-radius: 10px; margin-top: 15px; overflow-x: auto;"><code>npm install
+npm run dev
+# Server running on http://localhost:3000</code></pre>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container-lg">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h5><i class="fas fa-rocket"></i> BusinessHub Pro</h5>
+                    <p>Complete business management SaaS platform for enterprises.</p>
+                </div>
+                <div class="footer-section">
+                    <h5>Modules</h5>
+                    <a href="#modules">CRM</a>
+                    <a href="#modules">Email Marketing</a>
+                    <a href="#modules">Payment Gateway</a>
+                    <a href="#modules">LMS</a>
+                </div>
+                <div class="footer-section">
+                    <h5>Resources</h5>
+                    <a href="/api-docs">API Documentation</a>
+                    <a href="/dashboard">Client Dashboard</a>
+                    <a href="/admin">Admin Dashboard</a>
+                    <a href="#docs">Developer Guide</a>
+                </div>
+                <div class="footer-section">
+                    <h5>Support</h5>
+                    <a href="mailto:support@businesshubpro.com">Email Support</a>
+                    <a href="/help">Help Center</a>
+                    <a href="/status">System Status</a>
+                    <a href="/contact">Contact Us</a>
+                </div>
+            </div>
+            <div class="divider">
+                <p>&copy; 2026 BusinessHub Pro. All rights reserved. | 
+                    <a href="#" style="color: #d1d5db;">Privacy Policy</a> | 
+                    <a href="#" style="color: #d1d5db;">Terms of Service</a>
+                </p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        // Add scroll animations
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -100px 0px'
+        };
+
+        const observer = new IntersectionObserver(function(entries) {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('animate__animated', 'animate__fadeInUp');
+                    observer.unobserve(entry.target);
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.feature-card, .module-item, .dashboard-card').forEach(el => {
+            observer.observe(el);
+        });
+
+        // Load API status
+        fetch('/api/health')
+            .then(r => r.json())
+            .then(data => console.log('✅ API Health:', data))
+            .catch(e => console.log('⚠️ API Connection:', e.message));
+    </script>
+</body>
+</html>

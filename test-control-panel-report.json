@@ -1,0 +1,82 @@
+{
+  "timestamp": "2026-02-09T03:15:47.141Z",
+  "summary": {
+    "totalTests": 13,
+    "passed": 5,
+    "failed": 8,
+    "successRate": "38%"
+  },
+  "tests": [
+    {
+      "name": "Database Tests",
+      "success": false,
+      "details": ""
+    },
+    {
+      "name": "File: Control Panel (control-panel.html)",
+      "success": true,
+      "details": "File accessible"
+    },
+    {
+      "name": "File: Admin Dashboard (admin-dashboard.html)",
+      "success": true,
+      "details": "File accessible"
+    },
+    {
+      "name": "File: Client Dashboard (client-dashboard.html)",
+      "success": true,
+      "details": "File accessible"
+    },
+    {
+      "name": "File: Backend API (backend-api.js)",
+      "success": true,
+      "details": "File accessible"
+    },
+    {
+      "name": "File: Package Config (package.json)",
+      "success": true,
+      "details": "File accessible"
+    },
+    {
+      "name": "Authentication",
+      "success": false,
+      "details": ""
+    },
+    {
+      "name": "Dashboard Tests",
+      "success": false,
+      "details": ""
+    },
+    {
+      "name": "Clients Management",
+      "success": false,
+      "details": ""
+    },
+    {
+      "name": "Sales Records",
+      "success": false,
+      "details": ""
+    },
+    {
+      "name": "Plans Management",
+      "success": false,
+      "details": ""
+    },
+    {
+      "name": "Social Media Integration",
+      "success": false,
+      "details": ""
+    },
+    {
+      "name": "Analytics",
+      "success": false,
+      "details": ""
+    }
+  ],
+  "systemInfo": {
+    "nodeVersion": "v25.5.0",
+    "platform": "win32",
+    "database": "SQLite + PostgreSQL (Fallback)",
+    "apiUrl": "http://localhost:3000/api"
+  }
+}

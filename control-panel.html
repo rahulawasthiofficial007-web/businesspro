@@ -1,0 +1,1578 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Control Panel - BusinessHub Pro</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.min.css" rel="stylesheet">
+    <style>
+        :root {
+            --primary-color: #4f46e5;
+            --secondary-color: #7c3aed;
+            --success-color: #10b981;
+            --danger-color: #ef4444;
+            --warning-color: #f59e0b;
+            --info-color: #3b82f6;
+            --dark-color: #1f2937;
+            --light-color: #f9fafb;
+            --sidebar-width: 280px;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            background-color: var(--light-color);
+            overflow-x: hidden;
+        }
+
+        /* Sidebar Styles */
+        .sidebar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            height: 100vh;
+            width: var(--sidebar-width);
+            background: linear-gradient(135deg, var(--primary-color) 0%, var(--secondary-color) 100%);
+            z-index: 1000;
+            transition: all 0.3s ease;
+            overflow-y: auto;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+        }
+
+        .sidebar-header {
+            padding: 1.5rem;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .sidebar-logo {
+            display: flex;
+            align-items: center;
+            color: white;
+            text-decoration: none;
+            font-weight: 700;
+            font-size: 1.2rem;
+        }
+
+        .sidebar-logo i {
+            font-size: 1.8rem;
+            margin-right: 0.75rem;
+        }
+
+        .sidebar-menu {
+            padding: 1rem 0;
+        }
+
+        .sidebar-item {
+            display: flex;
+            align-items: center;
+            padding: 0.875rem 1.5rem;
+            color: rgba(255, 255, 255, 0.8);
+            text-decoration: none;
+            transition: all 0.3s ease;
+            border-left: 3px solid transparent;
+            cursor: pointer;
+        }
+
+        .sidebar-item:hover {
+            background-color: rgba(255, 255, 255, 0.1);
+            color: white;
+            border-left-color: white;
+        }
+
+        .sidebar-item.active {
+            background-color: rgba(255, 255, 255, 0.15);
+            color: white;
+            border-left-color: #10b981;
+        }
+
+        .sidebar-item i {
+            width: 20px;
+            margin-right: 0.75rem;
+            text-align: center;
+        }
+
+        /* Main Content */
+        .main-content {
+            margin-left: var(--sidebar-width);
+            padding: 2rem;
+            min-height: 100vh;
+        }
+
+        /* Header */
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 2rem;
+            background: white;
+            padding: 1.5rem;
+            border-radius: 0.5rem;
+            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+        }
+
+        .header h1 {
+            margin: 0;
+            color: var(--dark-color);
+            font-weight: 700;
+            font-size: 2rem;
+        }
+
+        .header-actions {
+            display: flex;
+            gap: 1rem;
+            align-items: center;
+        }
+
+        .header-actions button {
+            padding: 0.5rem 1rem;
+            border-radius: 0.375rem;
+            border: none;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .btn-primary-custom {
+            background-color: var(--primary-color);
+            color: white;
+        }
+
+        .btn-primary-custom:hover {
+            background-color: #4338ca;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(79, 70, 229, 0.3);
+        }
+
+        /* Tabs */
+        .nav-tabs {
+            border-bottom: 2px solid #e5e7eb;
+            margin-bottom: 2rem;
+        }
+
+        .nav-link {
+            color: #6b7280;
+            border: none;
+            padding: 1rem 1.5rem;
+            font-weight: 500;
+            position: relative;
+        }
+
+        .nav-link:hover {
+            color: var(--primary-color);
+            border: none;
+        }
+
+        .nav-link.active {
+            color: var(--primary-color);
+            border: none;
+            border-bottom: 3px solid var(--primary-color);
+        }
+
+        /* Cards */
+        .card-custom {
+            background: white;
+            border: 1px solid #e5e7eb;
+            border-radius: 0.5rem;
+            padding: 1.5rem;
+            margin-bottom: 1.5rem;
+            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+            transition: all 0.3s ease;
+        }
+
+        .card-custom:hover {
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+        }
+
+        .card-header-custom {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1.5rem;
+            padding-bottom: 1rem;
+            border-bottom: 1px solid #e5e7eb;
+        }
+
+        .card-header-custom h3 {
+            margin: 0;
+            color: var(--dark-color);
+            font-weight: 700;
+            font-size: 1.25rem;
+        }
+
+        /* Stats */
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 2rem;
+        }
+
+        .stat-card {
+            background: white;
+            border-radius: 0.5rem;
+            padding: 1.5rem;
+            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+            text-align: center;
+            transition: all 0.3s ease;
+        }
+
+        .stat-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 8px 16px rgba(0, 0, 0, 0.1);
+        }
+
+        .stat-icon {
+            font-size: 2rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .stat-value {
+            font-size: 1.75rem;
+            font-weight: 700;
+            color: var(--dark-color);
+            margin: 0.5rem 0;
+        }
+
+        .stat-label {
+            color: #6b7280;
+            font-size: 0.875rem;
+        }
+
+        /* Tables */
+        .table-container {
+            background: white;
+            border-radius: 0.5rem;
+            overflow: hidden;
+            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+        }
+
+        .table {
+            margin-bottom: 0;
+        }
+
+        .table thead {
+            background-color: var(--light-color);
+            border-bottom: 2px solid #e5e7eb;
+        }
+
+        .table thead th {
+            color: var(--dark-color);
+            font-weight: 600;
+            padding: 1rem;
+            text-transform: uppercase;
+            font-size: 0.75rem;
+            letter-spacing: 0.05em;
+        }
+
+        .table tbody td {
+            padding: 1rem;
+            border-bottom: 1px solid #e5e7eb;
+            vertical-align: middle;
+        }
+
+        .table tbody tr:hover {
+            background-color: var(--light-color);
+        }
+
+        /* Forms */
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-label {
+            display: block;
+            margin-bottom: 0.5rem;
+            color: var(--dark-color);
+            font-weight: 500;
+        }
+
+        .form-control {
+            width: 100%;
+            padding: 0.625rem 1rem;
+            border: 1px solid #d1d5db;
+            border-radius: 0.375rem;
+            font-size: 1rem;
+            transition: all 0.3s ease;
+        }
+
+        .form-control:focus {
+            border-color: var(--primary-color);
+            box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.1);
+            outline: none;
+        }
+
+        /* Modal */
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 2000;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.5);
+        }
+
+        .modal.show {
+            display: block;
+        }
+
+        .modal-content {
+            background-color: white;
+            margin: 5% auto;
+            padding: 2rem;
+            border-radius: 0.5rem;
+            width: 90%;
+            max-width: 600px;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.2);
+        }
+
+        .modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1.5rem;
+            padding-bottom: 1rem;
+            border-bottom: 1px solid #e5e7eb;
+        }
+
+        .modal-header h2 {
+            margin: 0;
+            color: var(--dark-color);
+        }
+
+        .close-btn {
+            background: none;
+            border: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+            color: #6b7280;
+        }
+
+        .close-btn:hover {
+            color: var(--dark-color);
+        }
+
+        /* Alerts */
+        .alert {
+            padding: 1rem;
+            border-radius: 0.375rem;
+            margin-bottom: 1rem;
+            border-left: 4px solid;
+        }
+
+        .alert-success {
+            background-color: #ecfdf5;
+            color: #065f46;
+            border-left-color: #10b981;
+        }
+
+        .alert-danger {
+            background-color: #fef2f2;
+            color: #7f1d1d;
+            border-left-color: #ef4444;
+        }
+
+        .alert-warning {
+            background-color: #fffbeb;
+            color: #78350f;
+            border-left-color: #f59e0b;
+        }
+
+        .alert-info {
+            background-color: #eff6ff;
+            color: #0c2340;
+            border-left-color: #3b82f6;
+        }
+
+        /* Badges */
+        .badge-custom {
+            padding: 0.375rem 0.75rem;
+            border-radius: 0.375rem;
+            font-size: 0.75rem;
+            font-weight: 600;
+            text-transform: uppercase;
+        }
+
+        .badge-success {
+            background-color: #d1fae5;
+            color: #065f46;
+        }
+
+        .badge-danger {
+            background-color: #fee2e2;
+            color: #7f1d1d;
+        }
+
+        .badge-warning {
+            background-color: #fef3c7;
+            color: #78350f;
+        }
+
+        .badge-info {
+            background-color: #dbeafe;
+            color: #0c2340;
+        }
+
+        /* Action Buttons */
+        .action-buttons {
+            display: flex;
+            gap: 0.5rem;
+            flex-wrap: wrap;
+        }
+
+        .btn-sm {
+            padding: 0.375rem 0.75rem;
+            font-size: 0.875rem;
+            border-radius: 0.375rem;
+            border: none;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .btn-edit {
+            background-color: #dbeafe;
+            color: #0c2340;
+        }
+
+        .btn-edit:hover {
+            background-color: #bfdbfe;
+        }
+
+        .btn-delete {
+            background-color: #fee2e2;
+            color: #7f1d1d;
+        }
+
+        .btn-delete:hover {
+            background-color: #fecaca;
+        }
+
+        .btn-view {
+            background-color: #f3e8ff;
+            color: #581c87;
+        }
+
+        .btn-view:hover {
+            background-color: #ede9fe;
+        }
+
+        /* Loading */
+        .loading {
+            display: none;
+            text-align: center;
+            padding: 2rem;
+        }
+
+        .loading.show {
+            display: block;
+        }
+
+        .spinner {
+            border: 4px solid var(--light-color);
+            border-top: 4px solid var(--primary-color);
+            border-radius: 50%;
+            width: 40px;
+            height: 40px;
+            animation: spin 1s linear infinite;
+            margin: 0 auto 1rem;
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        /* Empty State */
+        .empty-state {
+            text-align: center;
+            padding: 3rem;
+            color: #6b7280;
+        }
+
+        .empty-state i {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+            color: #d1d5db;
+        }
+
+        .empty-state h3 {
+            margin: 0 0 0.5rem 0;
+            color: var(--dark-color);
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .sidebar {
+                width: 70px;
+            }
+
+            .sidebar-item span {
+                display: none;
+            }
+
+            .main-content {
+                margin-left: 70px;
+                padding: 1rem;
+            }
+
+            .header {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 1rem;
+            }
+
+            .stats-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .table {
+                font-size: 0.875rem;
+            }
+        }
+
+        .hide-section {
+            display: none;
+        }
+
+        .pricing-card {
+            background: white;
+            border: 2px solid #e5e7eb;
+            border-radius: 0.5rem;
+            padding: 2rem;
+            text-align: center;
+            transition: all 0.3s ease;
+        }
+
+        .pricing-card:hover {
+            border-color: var(--primary-color);
+            box-shadow: 0 10px 30px rgba(79, 70, 229, 0.1);
+        }
+
+        .pricing-card h4 {
+            color: var(--dark-color);
+            margin: 1rem 0;
+            font-weight: 700;
+        }
+
+        .pricing-card .price {
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: var(--primary-color);
+            margin: 1rem 0;
+        }
+
+        .pricing-card ul {
+            list-style: none;
+            padding: 0;
+            margin: 1.5rem 0;
+            text-align: left;
+        }
+
+        .pricing-card li {
+            padding: 0.5rem 0;
+            color: #6b7280;
+        }
+
+        .pricing-card li:before {
+            content: "✓ ";
+            color: var(--success-color);
+            font-weight: bold;
+            margin-right: 0.5rem;
+        }
+
+        .social-media-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1.5rem;
+            margin-top: 1.5rem;
+        }
+
+        .social-card {
+            background: white;
+            border: 1px solid #e5e7eb;
+            border-radius: 0.5rem;
+            padding: 1.5rem;
+            text-align: center;
+            transition: all 0.3s ease;
+        }
+
+        .social-card:hover {
+            box-shadow: 0 8px 16px rgba(0, 0, 0, 0.1);
+        }
+
+        .social-card i {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .social-card h5 {
+            margin: 1rem 0 0.5rem 0;
+            color: var(--dark-color);
+            font-weight: 700;
+        }
+
+        .social-card .status {
+            display: inline-block;
+            padding: 0.25rem 0.75rem;
+            border-radius: 1rem;
+            font-size: 0.75rem;
+            margin-top: 0.5rem;
+        }
+
+        .status.connected {
+            background-color: #d1fae5;
+            color: #065f46;
+        }
+
+        .status.disconnected {
+            background-color: #fee2e2;
+            color: #7f1d1d;
+        }
+    </style>
+</head>
+<body>
+    <!-- Sidebar -->
+    <div class="sidebar">
+        <div class="sidebar-header">
+            <a href="#" class="sidebar-logo">
+                <i class="fas fa-th-large"></i>
+                <span>Control Panel</span>
+            </a>
+        </div>
+        <div class="sidebar-menu">
+            <a class="sidebar-item active" onclick="showSection('dashboard')">
+                <i class="fas fa-chart-line"></i>
+                <span>Dashboard</span>
+            </a>
+            <a class="sidebar-item" onclick="showSection('clients')">
+                <i class="fas fa-users"></i>
+                <span>Clients</span>
+            </a>
+            <a class="sidebar-item" onclick="showSection('sales')">
+                <i class="fas fa-shopping-cart"></i>
+                <span>Sales Records</span>
+            </a>
+            <a class="sidebar-item" onclick="showSection('pricing')">
+                <i class="fas fa-tag"></i>
+                <span>Pricing & Plans</span>
+            </a>
+            <a class="sidebar-item" onclick="showSection('social')">
+                <i class="fas fa-share-alt"></i>
+                <span>Social Media</span>
+            </a>
+            <a class="sidebar-item" onclick="showSection('analytics')">
+                <i class="fas fa-bar-chart"></i>
+                <span>Analytics</span>
+            </a>
+            <a class="sidebar-item" onclick="logoutUser()">
+                <i class="fas fa-sign-out-alt"></i>
+                <span>Logout</span>
+            </a>
+        </div>
+    </div>
+
+    <!-- Main Content -->
+    <div class="main-content">
+        <!-- Header -->
+        <div class="header">
+            <div>
+                <h1 id="pageTitle">Dashboard</h1>
+                <p style="color: #6b7280; margin: 0.5rem 0 0 0;">Manage your business effectively</p>
+            </div>
+            <div class="header-actions">
+                <button class="btn-primary-custom" onclick="refreshData()">
+                    <i class="fas fa-sync-alt"></i> Refresh
+                </button>
+            </div>
+        </div>
+
+        <!-- Alerts -->
+        <div id="alertContainer"></div>
+
+        <!-- Dashboard Section -->
+        <div id="dashboard" class="section">
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-icon" style="color: var(--primary-color);">
+                        <i class="fas fa-users"></i>
+                    </div>
+                    <div class="stat-value" id="totalClients">0</div>
+                    <div class="stat-label">Total Clients</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon" style="color: var(--success-color);">
+                        <i class="fas fa-dollar-sign"></i>
+                    </div>
+                    <div class="stat-value" id="totalSales">$0</div>
+                    <div class="stat-label">Total Sales</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon" style="color: var(--warning-color);">
+                        <i class="fas fa-shopping-cart"></i>
+                    </div>
+                    <div class="stat-value" id="activePlans">0</div>
+                    <div class="stat-label">Active Plans</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon" style="color: var(--info-color);">
+                        <i class="fas fa-share-alt"></i>
+                    </div>
+                    <div class="stat-value" id="socialIntegrations">0</div>
+                    <div class="stat-label">Social Integrations</div>
+                </div>
+            </div>
+
+            <div class="card-custom">
+                <div class="card-header-custom">
+                    <h3>Recent Activity</h3>
+                    <button class="btn-primary-custom" onclick="showSection('sales')">View All</button>
+                </div>
+                <div id="recentActivity"></div>
+            </div>
+        </div>
+
+        <!-- Clients Section -->
+        <div id="clients" class="section hide-section">
+            <div class="header-actions" style="margin-bottom: 1.5rem;">
+                <button class="btn-primary-custom" onclick="openAddClientModal()">
+                    <i class="fas fa-plus"></i> Add New Client
+                </button>
+            </div>
+
+            <div class="table-container">
+                <table class="table">
+                    <thead>
+                        <tr>
+                            <th>Client Name</th>
+                            <th>Email</th>
+                            <th>Phone</th>
+                            <th>Plan</th>
+                            <th>Status</th>
+                            <th>Join Date</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody id="clientsTable">
+                        <tr>
+                            <td colspan="7" class="empty-state">
+                                <i class="fas fa-inbox"></i>
+                                <h3>No Clients Found</h3>
+                                <p>Click "Add New Client" to create one</p>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- Sales Records Section -->
+        <div id="sales" class="section hide-section">
+            <div class="header-actions" style="margin-bottom: 1.5rem;">
+                <button class="btn-primary-custom" onclick="openAddSaleModal()">
+                    <i class="fas fa-plus"></i> Add Sale Record
+                </button>
+            </div>
+
+            <div class="table-container">
+                <table class="table">
+                    <thead>
+                        <tr>
+                            <th>Sale ID</th>
+                            <th>Client</th>
+                            <th>Amount</th>
+                            <th>Plan</th>
+                            <th>Date</th>
+                            <th>Status</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody id="salesTable">
+                        <tr>
+                            <td colspan="7" class="empty-state">
+                                <i class="fas fa-inbox"></i>
+                                <h3>No Sales Records Found</h3>
+                                <p>Click "Add Sale Record" to create one</p>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- Pricing & Plans Section -->
+        <div id="pricing" class="section hide-section">
+            <div class="header-actions" style="margin-bottom: 1.5rem;">
+                <button class="btn-primary-custom" onclick="openAddPlanModal()">
+                    <i class="fas fa-plus"></i> Create New Plan
+                </button>
+            </div>
+
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 2rem;" id="pricingGrid">
+            </div>
+        </div>
+
+        <!-- Social Media Section -->
+        <div id="social" class="section hide-section">
+            <div class="card-custom">
+                <div class="card-header-custom">
+                    <h3>Social Media Integration</h3>
+                </div>
+                <p style="color: #6b7280; margin-bottom: 1.5rem;">Connect your social media accounts to manage all channels from one place.</p>
+                
+                <div class="social-media-grid">
+                    <div class="social-card">
+                        <i class="fab fa-facebook" style="color: #1877f2;"></i>
+                        <h5>Facebook</h5>
+                        <p style="color: #6b7280; font-size: 0.875rem; margin: 0;">Manage pages & ads</p>
+                        <button class="btn-sm btn-primary-custom" style="margin-top: 1rem; width: 100%;" onclick="connectSocialMedia('facebook')">
+                            Connect
+                        </button>
+                        <span class="status disconnected" id="facebook-status">Disconnected</span>
+                    </div>
+
+                    <div class="social-card">
+                        <i class="fab fa-instagram" style="color: #e4405f;"></i>
+                        <h5>Instagram</h5>
+                        <p style="color: #6b7280; font-size: 0.875rem; margin: 0;">Post & engage</p>
+                        <button class="btn-sm btn-primary-custom" style="margin-top: 1rem; width: 100%;" onclick="connectSocialMedia('instagram')">
+                            Connect
+                        </button>
+                        <span class="status disconnected" id="instagram-status">Disconnected</span>
+                    </div>
+
+                    <div class="social-card">
+                        <i class="fab fa-twitter" style="color: #1da1f2;"></i>
+                        <h5>Twitter</h5>
+                        <p style="color: #6b7280; font-size: 0.875rem; margin: 0;">Schedule & analyze</p>
+                        <button class="btn-sm btn-primary-custom" style="margin-top: 1rem; width: 100%;" onclick="connectSocialMedia('twitter')">
+                            Connect
+                        </button>
+                        <span class="status disconnected" id="twitter-status">Disconnected</span>
+                    </div>
+
+                    <div class="social-card">
+                        <i class="fab fa-linkedin" style="color: #0a66c2;"></i>
+                        <h5>LinkedIn</h5>
+                        <p style="color: #6b7280; font-size: 0.875rem; margin: 0;">Company updates</p>
+                        <button class="btn-sm btn-primary-custom" style="margin-top: 1rem; width: 100%;" onclick="connectSocialMedia('linkedin')">
+                            Connect
+                        </button>
+                        <span class="status disconnected" id="linkedin-status">Disconnected</span>
+                    </div>
+
+                    <div class="social-card">
+                        <i class="fab fa-youtube" style="color: #ff0000;"></i>
+                        <h5>YouTube</h5>
+                        <p style="color: #6b7280; font-size: 0.875rem; margin: 0;">Video management</p>
+                        <button class="btn-sm btn-primary-custom" style="margin-top: 1rem; width: 100%;" onclick="connectSocialMedia('youtube')">
+                            Connect
+                        </button>
+                        <span class="status disconnected" id="youtube-status">Disconnected</span>
+                    </div>
+
+                    <div class="social-card">
+                        <i class="fab fa-tiktok" style="color: #000000;"></i>
+                        <h5>TikTok</h5>
+                        <p style="color: #6b7280; font-size: 0.875rem; margin: 0;">Creator tools</p>
+                        <button class="btn-sm btn-primary-custom" style="margin-top: 1rem; width: 100%;" onclick="connectSocialMedia('tiktok')">
+                            Connect
+                        </button>
+                        <span class="status disconnected" id="tiktok-status">Disconnected</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card-custom" style="margin-top: 2rem;">
+                <div class="card-header-custom">
+                    <h3>Connected Accounts</h3>
+                </div>
+                <div id="connectedAccounts"></div>
+            </div>
+        </div>
+
+        <!-- Analytics Section -->
+        <div id="analytics" class="section hide-section">
+            <div class="card-custom">
+                <div class="card-header-custom">
+                    <h3>Sales Performance</h3>
+                </div>
+                <canvas id="salesChart" style="max-height: 300px;"></canvas>
+            </div>
+
+            <div class="card-custom">
+                <div class="card-header-custom">
+                    <h3>Client Distribution</h3>
+                </div>
+                <canvas id="clientChart" style="max-height: 300px;"></canvas>
+            </div>
+        </div>
+    </div>
+
+    <!-- Add Client Modal -->
+    <div id="addClientModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Add New Client</h2>
+                <button class="close-btn" onclick="closeModal('addClientModal')">&times;</button>
+            </div>
+            <form id="addClientForm">
+                <div class="form-group">
+                    <label class="form-label">Client Name</label>
+                    <input type="text" class="form-control" id="clientName" required>
+                </div>
+                <div class="form-group">
+                    <label class="form-label">Email</label>
+                    <input type="email" class="form-control" id="clientEmail" required>
+                </div>
+                <div class="form-group">
+                    <label class="form-label">Phone</label>
+                    <input type="tel" class="form-control" id="clientPhone" required>
+                </div>
+                <div class="form-group">
+                    <label class="form-label">Select Plan</label>
+                    <select class="form-control" id="clientPlan" required>
+                        <option value="">Choose a plan</option>
+                    </select>
+                </div>
+                <div style="display: flex; gap: 1rem; justify-content: flex-end;">
+                    <button type="button" class="btn-sm btn-primary-custom" onclick="closeModal('addClientModal')" style="background-color: #d1d5db; color: var(--dark-color);">Cancel</button>
+                    <button type="submit" class="btn-sm btn-primary-custom">Add Client</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Add Sale Modal -->
+    <div id="addSaleModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Add Sale Record</h2>
+                <button class="close-btn" onclick="closeModal('addSaleModal')">&times;</button>
+            </div>
+            <form id="addSaleForm">
+                <div class="form-group">
+                    <label class="form-label">Select Client</label>
+                    <select class="form-control" id="saleClientId" required>
+                        <option value="">Choose a client</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label class="form-label">Amount</label>
+                    <input type="number" class="form-control" id="saleAmount" step="0.01" required>
+                </div>
+                <div class="form-group">
+                    <label class="form-label">Plan</label>
+                    <input type="text" class="form-control" id="salePlan" required>
+                </div>
+                <div class="form-group">
+                    <label class="form-label">Status</label>
+                    <select class="form-control" id="saleStatus" required>
+                        <option value="pending">Pending</option>
+                        <option value="completed">Completed</option>
+                        <option value="cancelled">Cancelled</option>
+                    </select>
+                </div>
+                <div style="display: flex; gap: 1rem; justify-content: flex-end;">
+                    <button type="button" class="btn-sm btn-primary-custom" onclick="closeModal('addSaleModal')" style="background-color: #d1d5db; color: var(--dark-color);">Cancel</button>
+                    <button type="submit" class="btn-sm btn-primary-custom">Add Sale</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Add Plan Modal -->
+    <div id="addPlanModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Create New Plan</h2>
+                <button class="close-btn" onclick="closeModal('addPlanModal')">&times;</button>
+            </div>
+            <form id="addPlanForm">
+                <div class="form-group">
+                    <label class="form-label">Plan Name</label>
+                    <input type="text" class="form-control" id="planName" required>
+                </div>
+                <div class="form-group">
+                    <label class="form-label">Price</label>
+                    <input type="number" class="form-control" id="planPrice" step="0.01" required>
+                </div>
+                <div class="form-group">
+                    <label class="form-label">Features (comma separated)</label>
+                    <textarea class="form-control" id="planFeatures" rows="4" required></textarea>
+                </div>
+                <div class="form-group">
+                    <label class="form-label">Billing Cycle</label>
+                    <select class="form-control" id="planCycle" required>
+                        <option value="monthly">Monthly</option>
+                        <option value="quarterly">Quarterly</option>
+                        <option value="yearly">Yearly</option>
+                    </select>
+                </div>
+                <div style="display: flex; gap: 1rem; justify-content: flex-end;">
+                    <button type="button" class="btn-sm btn-primary-custom" onclick="closeModal('addPlanModal')" style="background-color: #d1d5db; color: var(--dark-color);">Cancel</button>
+                    <button type="submit" class="btn-sm btn-primary-custom">Create Plan</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/axios@1.6.0/dist/axios.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.min.js"></script>
+    <script>
+        // Configuration
+        const API_BASE_URL = 'http://localhost:3000/api';
+        let authToken = localStorage.getItem('authToken');
+        let salesChart, clientChart;
+
+        // Initialize
+        document.addEventListener('DOMContentLoaded', async () => {
+            if (!authToken) {
+                window.location.href = '/login.html';
+                return;
+            }
+            await loadDashboard();
+            setupFormHandlers();
+        });
+
+        // Setup API client with auth
+        const api = axios.create({
+            baseURL: API_BASE_URL,
+            headers: {
+                'Authorization': `Bearer ${authToken}`,
+                'Content-Type': 'application/json'
+            }
+        });
+
+        // Show Section
+        function showSection(sectionId) {
+            // Hide all sections
+            document.querySelectorAll('.section').forEach(section => {
+                section.classList.add('hide-section');
+            });
+
+            // Show selected section
+            document.getElementById(sectionId).classList.remove('hide-section');
+
+            // Update page title
+            const titles = {
+                dashboard: 'Dashboard',
+                clients: 'Clients Management',
+                sales: 'Sales Records',
+                pricing: 'Pricing & Plans',
+                social: 'Social Media Integration',
+                analytics: 'Analytics & Reports'
+            };
+            document.getElementById('pageTitle').textContent = titles[sectionId];
+
+            // Update sidebar
+            document.querySelectorAll('.sidebar-item').forEach(item => {
+                item.classList.remove('active');
+            });
+            event.target.closest('.sidebar-item').classList.add('active');
+
+            // Load section data
+            if (sectionId === 'clients') {
+                loadClients();
+            } else if (sectionId === 'sales') {
+                loadSales();
+            } else if (sectionId === 'pricing') {
+                loadPlans();
+            } else if (sectionId === 'social') {
+                loadSocialIntegrations();
+            } else if (sectionId === 'analytics') {
+                loadAnalytics();
+            }
+        }
+
+        // Load Dashboard
+        async function loadDashboard() {
+            try {
+                const response = await api.get('/dashboard/stats');
+                const stats = response.data;
+
+                document.getElementById('totalClients').textContent = stats.totalClients || 0;
+                document.getElementById('totalSales').textContent = '$' + (stats.totalSales || 0).toFixed(2);
+                document.getElementById('activePlans').textContent = stats.activePlans || 0;
+                document.getElementById('socialIntegrations').textContent = stats.socialIntegrations || 0;
+
+                loadRecentActivity();
+            } catch (error) {
+                console.error('Error loading dashboard:', error);
+                showAlert('Error loading dashboard', 'danger');
+            }
+        }
+
+        // Load Recent Activity
+        async function loadRecentActivity() {
+            try {
+                const response = await api.get('/activity/recent');
+                const activities = response.data.activities || [];
+
+                let html = '';
+                if (activities.length === 0) {
+                    html = '<div class="empty-state"><i class="fas fa-inbox"></i><h3>No Recent Activity</h3></div>';
+                } else {
+                    html = '<ul style="list-style: none; padding: 0;">';
+                    activities.forEach(activity => {
+                        html += `
+                            <li style="padding: 0.75rem 0; border-bottom: 1px solid #e5e7eb; display: flex; justify-content: space-between;">
+                                <div>
+                                    <strong style="color: var(--dark-color);">${activity.title}</strong>
+                                    <p style="color: #6b7280; font-size: 0.875rem; margin: 0.25rem 0 0 0;">${activity.description}</p>
+                                </div>
+                                <small style="color: #9ca3af;">${new Date(activity.date).toLocaleDateString()}</small>
+                            </li>
+                        `;
+                    });
+                    html += '</ul>';
+                }
+                document.getElementById('recentActivity').innerHTML = html;
+            } catch (error) {
+                console.error('Error loading recent activity:', error);
+            }
+        }
+
+        // Load Clients
+        async function loadClients() {
+            try {
+                const response = await api.get('/clients');
+                const clients = response.data.clients || [];
+
+                let html = '';
+                if (clients.length === 0) {
+                    html = '<tr><td colspan="7" class="empty-state"><i class="fas fa-inbox"></i><h3>No Clients Found</h3></td></tr>';
+                } else {
+                    html = clients.map(client => `
+                        <tr>
+                            <td><strong>${client.name}</strong></td>
+                            <td>${client.email}</td>
+                            <td>${client.phone}</td>
+                            <td><span class="badge-custom badge-info">${client.plan}</span></td>
+                            <td><span class="badge-custom ${client.status === 'active' ? 'badge-success' : 'badge-danger'}">${client.status}</span></td>
+                            <td>${new Date(client.joinDate).toLocaleDateString()}</td>
+                            <td>
+                                <div class="action-buttons">
+                                    <button class="btn-sm btn-edit" onclick="editClient('${client.id}')"><i class="fas fa-edit"></i></button>
+                                    <button class="btn-sm btn-delete" onclick="deleteClient('${client.id}')"><i class="fas fa-trash"></i></button>
+                                    <button class="btn-sm btn-view" onclick="viewClientDetails('${client.id}')"><i class="fas fa-eye"></i></button>
+                                </div>
+                            </td>
+                        </tr>
+                    `).join('');
+                }
+                document.getElementById('clientsTable').innerHTML = html;
+            } catch (error) {
+                console.error('Error loading clients:', error);
+                showAlert('Error loading clients', 'danger');
+            }
+        }
+
+        // Load Sales
+        async function loadSales() {
+            try {
+                const response = await api.get('/sales');
+                const sales = response.data.sales || [];
+
+                let html = '';
+                if (sales.length === 0) {
+                    html = '<tr><td colspan="7" class="empty-state"><i class="fas fa-inbox"></i><h3>No Sales Records Found</h3></td></tr>';
+                } else {
+                    html = sales.map(sale => `
+                        <tr>
+                            <td><strong>#${sale.id}</strong></td>
+                            <td>${sale.clientName}</td>
+                            <td><strong>$${sale.amount.toFixed(2)}</strong></td>
+                            <td>${sale.plan}</td>
+                            <td>${new Date(sale.date).toLocaleDateString()}</td>
+                            <td><span class="badge-custom ${sale.status === 'completed' ? 'badge-success' : sale.status === 'pending' ? 'badge-warning' : 'badge-danger'}">${sale.status}</span></td>
+                            <td>
+                                <div class="action-buttons">
+                                    <button class="btn-sm btn-edit" onclick="editSale('${sale.id}')"><i class="fas fa-edit"></i></button>
+                                    <button class="btn-sm btn-delete" onclick="deleteSale('${sale.id}')"><i class="fas fa-trash"></i></button>
+                                </div>
+                            </td>
+                        </tr>
+                    `).join('');
+                }
+                document.getElementById('salesTable').innerHTML = html;
+            } catch (error) {
+                console.error('Error loading sales:', error);
+                showAlert('Error loading sales', 'danger');
+            }
+        }
+
+        // Load Plans
+        async function loadPlans() {
+            try {
+                const response = await api.get('/plans');
+                const plans = response.data.plans || [];
+
+                let html = '';
+                if (plans.length === 0) {
+                    html = '<div class="empty-state"><i class="fas fa-inbox"></i><h3>No Plans Found</h3><p>Create your first plan</p></div>';
+                } else {
+                    html = plans.map(plan => `
+                        <div class="pricing-card">
+                            <h4>${plan.name}</h4>
+                            <div class="price">$${plan.price}</div>
+                            <p style="color: #6b7280; font-size: 0.875rem;">per ${plan.billingCycle}</p>
+                            <ul>
+                                ${plan.features.split(',').map(f => `<li>${f.trim()}</li>`).join('')}
+                            </ul>
+                            <div style="display: flex; gap: 0.5rem;">
+                                <button class="btn-sm btn-edit" onclick="editPlan('${plan.id}')" style="flex: 1; margin-right: 0.25rem;">Edit</button>
+                                <button class="btn-sm btn-delete" onclick="deletePlan('${plan.id}')" style="flex: 1;">Delete</button>
+                            </div>
+                        </div>
+                    `).join('');
+                }
+                document.getElementById('pricingGrid').innerHTML = html;
+            } catch (error) {
+                console.error('Error loading plans:', error);
+                showAlert('Error loading plans', 'danger');
+            }
+        }
+
+        // Load Social Integrations
+        async function loadSocialIntegrations() {
+            try {
+                const response = await api.get('/social/integrations');
+                const integrations = response.data.integrations || [];
+
+                let html = '<table class="table"><tbody>';
+                integrations.forEach(integration => {
+                    html += `
+                        <tr>
+                            <td><strong>${integration.platform}</strong></td>
+                            <td>${integration.account}</td>
+                            <td><span class="badge-custom ${integration.status === 'connected' ? 'badge-success' : 'badge-danger'}">${integration.status}</span></td>
+                            <td style="text-align: right;">
+                                <button class="btn-sm btn-edit" onclick="editIntegration('${integration.id}')"><i class="fas fa-edit"></i></button>
+                                <button class="btn-sm btn-delete" onclick="disconnectIntegration('${integration.id}')"><i class="fas fa-trash"></i></button>
+                            </td>
+                        </tr>
+                    `;
+                });
+                html += '</tbody></table>';
+                document.getElementById('connectedAccounts').innerHTML = html || '<p class="empty-state">No connected accounts</p>';
+            } catch (error) {
+                console.error('Error loading social integrations:', error);
+            }
+        }
+
+        // Load Analytics
+        async function loadAnalytics() {
+            try {
+                const response = await api.get('/analytics/data');
+                const data = response.data;
+
+                // Sales Chart
+                const salesCtx = document.getElementById('salesChart').getContext('2d');
+                if (salesChart) {
+                    salesChart.destroy();
+                }
+                salesChart = new Chart(salesCtx, {
+                    type: 'line',
+                    data: {
+                        labels: data.salesLabels || [],
+                        datasets: [{
+                            label: 'Sales',
+                            data: data.salesData || [],
+                            borderColor: 'var(--primary-color)',
+                            backgroundColor: 'rgba(79, 70, 229, 0.1)',
+                            tension: 0.4,
+                            fill: true
+                        }]
+                    },
+                    options: {
+                        responsive: true,
+                        maintainAspectRatio: true,
+                        plugins: {
+                            legend: {
+                                position: 'top',
+                            }
+                        }
+                    }
+                });
+
+                // Client Chart
+                const clientCtx = document.getElementById('clientChart').getContext('2d');
+                if (clientChart) {
+                    clientChart.destroy();
+                }
+                clientChart = new Chart(clientCtx, {
+                    type: 'doughnut',
+                    data: {
+                        labels: data.planLabels || [],
+                        datasets: [{
+                            data: data.planData || [],
+                            backgroundColor: [
+                                '#4f46e5',
+                                '#7c3aed',
+                                '#10b981',
+                                '#f59e0b',
+                                '#ef4444'
+                            ]
+                        }]
+                    },
+                    options: {
+                        responsive: true,
+                        plugins: {
+                            legend: {
+                                position: 'bottom',
+                            }
+                        }
+                    }
+                });
+            } catch (error) {
+                console.error('Error loading analytics:', error);
+                showAlert('Error loading analytics', 'danger');
+            }
+        }
+
+        // Modal Functions
+        function openAddClientModal() {
+            loadPlansForClient();
+            document.getElementById('addClientForm').reset();
+            document.getElementById('addClientModal').classList.add('show');
+        }
+
+        function openAddSaleModal() {
+            loadClientsForSale();
+            document.getElementById('addSaleForm').reset();
+            document.getElementById('addSaleModal').classList.add('show');
+        }
+
+        function openAddPlanModal() {
+            document.getElementById('addPlanForm').reset();
+            document.getElementById('addPlanModal').classList.add('show');
+        }
+
+        function closeModal(modalId) {
+            document.getElementById(modalId).classList.remove('show');
+        }
+
+        async function loadPlansForClient() {
+            try {
+                const response = await api.get('/plans');
+                const plans = response.data.plans || [];
+                const select = document.getElementById('clientPlan');
+                select.innerHTML = '<option value="">Choose a plan</option>' + plans.map(p => `<option value="${p.id}">${p.name}</option>`).join('');
+            } catch (error) {
+                console.error('Error loading plans:', error);
+            }
+        }
+
+        async function loadClientsForSale() {
+            try {
+                const response = await api.get('/clients');
+                const clients = response.data.clients || [];
+                const select = document.getElementById('saleClientId');
+                select.innerHTML = '<option value="">Choose a client</option>' + clients.map(c => `<option value="${c.id}">${c.name}</option>`).join('');
+            } catch (error) {
+                console.error('Error loading clients:', error);
+            }
+        }
+
+        // Form Handlers
+        function setupFormHandlers() {
+            document.getElementById('addClientForm').addEventListener('submit', async (e) => {
+                e.preventDefault();
+                try {
+                    await api.post('/clients', {
+                        name: document.getElementById('clientName').value,
+                        email: document.getElementById('clientEmail').value,
+                        phone: document.getElementById('clientPhone').value,
+                        plan: document.getElementById('clientPlan').value
+                    });
+                    closeModal('addClientModal');
+                    showAlert('Client added successfully', 'success');
+                    loadClients();
+                    loadDashboard();
+                } catch (error) {
+                    showAlert('Error adding client', 'danger');
+                }
+            });
+
+            document.getElementById('addSaleForm').addEventListener('submit', async (e) => {
+                e.preventDefault();
+                try {
+                    await api.post('/sales', {
+                        clientId: document.getElementById('saleClientId').value,
+                        amount: parseFloat(document.getElementById('saleAmount').value),
+                        plan: document.getElementById('salePlan').value,
+                        status: document.getElementById('saleStatus').value
+                    });
+                    closeModal('addSaleModal');
+                    showAlert('Sale record added successfully', 'success');
+                    loadSales();
+                    loadDashboard();
+                } catch (error) {
+                    showAlert('Error adding sale record', 'danger');
+                }
+            });
+
+            document.getElementById('addPlanForm').addEventListener('submit', async (e) => {
+                e.preventDefault();
+                try {
+                    await api.post('/plans', {
+                        name: document.getElementById('planName').value,
+                        price: parseFloat(document.getElementById('planPrice').value),
+                        features: document.getElementById('planFeatures').value,
+                        billingCycle: document.getElementById('planCycle').value
+                    });
+                    closeModal('addPlanModal');
+                    showAlert('Plan created successfully', 'success');
+                    loadPlans();
+                    loadDashboard();
+                } catch (error) {
+                    showAlert('Error creating plan', 'danger');
+                }
+            });
+        }
+
+        // Social Media Functions
+        async function connectSocialMedia(platform) {
+            try {
+                showAlert(`Connecting to ${platform}...`, 'info');
+                await api.post('/social/connect', { platform });
+                document.getElementById(`${platform}-status`).textContent = 'Connected';
+                document.getElementById(`${platform}-status`).className = 'status connected';
+                showAlert(`Successfully connected to ${platform}`, 'success');
+                loadSocialIntegrations();
+                loadDashboard();
+            } catch (error) {
+                showAlert(`Error connecting to ${platform}`, 'danger');
+            }
+        }
+
+        async function disconnectIntegration(id) {
+            if (confirm('Are you sure you want to disconnect this account?')) {
+                try {
+                    await api.delete(`/social/disconnect/${id}`);
+                    showAlert('Integration disconnected successfully', 'success');
+                    loadSocialIntegrations();
+                    loadDashboard();
+                } catch (error) {
+                    showAlert('Error disconnecting integration', 'danger');
+                }
+            }
+        }
+
+        // CRUD Operations
+        async function editClient(id) {
+            // Implementation for edit
+            showAlert('Edit functionality coming soon', 'info');
+        }
+
+        async function deleteClient(id) {
+            if (confirm('Are you sure you want to delete this client?')) {
+                try {
+                    await api.delete(`/clients/${id}`);
+                    showAlert('Client deleted successfully', 'success');
+                    loadClients();
+                    loadDashboard();
+                } catch (error) {
+                    showAlert('Error deleting client', 'danger');
+                }
+            }
+        }
+
+        async function viewClientDetails(id) {
+            try {
+                const response = await api.get(`/clients/${id}`);
+                const client = response.data.client;
+                alert(`Client: ${client.name}\nEmail: ${client.email}\nPlan: ${client.plan}\nStatus: ${client.status}`);
+            } catch (error) {
+                showAlert('Error loading client details', 'danger');
+            }
+        }
+
+        async function editSale(id) {
+            showAlert('Edit functionality coming soon', 'info');
+        }
+
+        async function deleteSale(id) {
+            if (confirm('Are you sure you want to delete this sale record?')) {
+                try {
+                    await api.delete(`/sales/${id}`);
+                    showAlert('Sale record deleted successfully', 'success');
+                    loadSales();
+                    loadDashboard();
+                } catch (error) {
+                    showAlert('Error deleting sale record', 'danger');
+                }
+            }
+        }
+
+        async function editPlan(id) {
+            showAlert('Edit functionality coming soon', 'info');
+        }
+
+        async function deletePlan(id) {
+            if (confirm('Are you sure you want to delete this plan?')) {
+                try {
+                    await api.delete(`/plans/${id}`);
+                    showAlert('Plan deleted successfully', 'success');
+                    loadPlans();
+                    loadDashboard();
+                } catch (error) {
+                    showAlert('Error deleting plan', 'danger');
+                }
+            }
+        }
+
+        // Utility Functions
+        function showAlert(message, type = 'info') {
+            const alertContainer = document.getElementById('alertContainer');
+            const alertId = 'alert-' + Date.now();
+            const alert = document.createElement('div');
+            alert.id = alertId;
+            alert.className = `alert alert-${type}`;
+            alert.innerHTML = `
+                <strong>${type.charAt(0).toUpperCase() + type.slice(1)}:</strong> ${message}
+                <button onclick="document.getElementById('${alertId}').remove()" style="background: none; border: none; float: right; cursor: pointer; color: inherit;">&times;</button>
+            `;
+            alertContainer.appendChild(alert);
+
+            setTimeout(() => {
+                const elem = document.getElementById(alertId);
+                if (elem) elem.remove();
+            }, 5000);
+        }
+
+        function refreshData() {
+            loadDashboard();
+            showAlert('Data refreshed', 'success');
+        }
+
+        function logoutUser() {
+            if (confirm('Are you sure you want to logout?')) {
+                localStorage.removeItem('authToken');
+                window.location.href = '/login.html';
+            }
+        }
+
+        // Close modal on outside click
+        window.onclick = (event) => {
+            const modals = document.querySelectorAll('.modal.show');
+            modals.forEach(modal => {
+                if (event.target === modal) {
+                    modal.classList.remove('show');
+                }
+            });
+        };
+    </script>
+</body>
+</html>
